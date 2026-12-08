@@ -2076,40 +2076,39 @@ h1, h2, h3, h4 {
   </noscript>
   <script>
     // ============================================================
-    //  CONFIGURACIÓN DE FIREBASE (NUBE) - LEE ESTO
+    //  CONFIGURACIÓN DE FIREBASE (NUBE) — LÉE ESTO ANTES DE USAR
     // ============================================================
-    // Para que los cambios se sincronicen entre tu celular, tu PC y
-    // el enlace público (GitHub Pages), debes conectar este catálogo
-    // a Firebase (gratis).
+    // Objetivo: guardar productos, precios, descripciones e imágenes (base64)
+    // en una base compartida para que los cambios hechos con ?editar=1 en
+    // cualquier dispositivo se vean en TODOS (PC, celular, GitHub Pages).
     //
-    // PASO A PASO (una sola vez):
-    // 1) Entra a https://console.firebase.google.com/ y crea un proyecto
-    //    (puedes desactivar Google Analytics).
-    // 2) Dentro del proyecto, ve a: Compilación (Build) > Realtime Database
-    //    > Crear base de datos. Elige una ubicación y empieza en "modo de prueba"
-    //    (test mode) para probar rápido.
-    //    - IMPORTANTE: en modo prueba cualquiera puede leer/escribir por 30 días.
-    //      Luego cambia las reglas por unas más seguras (ver abajo).
-    // 3) Ve a: Configuración del proyecto (icono engranaje) > Tus apps
-    //    > agrega una app Web (</>). Ponle un nombre y copia el objeto
-    //    "firebaseConfig" que te muestra. Pega esos valores aquí abajo.
-    // 4) (Recomendado) En Realtime Database > Reglas, usa algo como esto
-    //    para permitir lectura pública pero escritura solo si conoces el
-    //    enlace de edición (sencillo) o configura Authentication.
-    //    Para empezar rápido puedes dejar:
-    //      {
-    //        "rules": {
-    //          ".read": true,
-    //          ".write": true
-    //        }
+    // PASO A PASO (gratis, una sola vez):
+    // 1) Ve a https://console.firebase.google.com/ y crea un proyecto nuevo.
+    //    Puedes desactivar Google Analytics si quieres.
+    // 2) En el menú lateral: Build > Realtime Database > "Create Database".
+    //    - Elige la ubicación (ej. United States o la más cercana).
+    //    - Modo: empieza en "Start in test mode" (prueba) para funcionar rápido.
+    //      ⚠️ Test mode permite leer/escribir por tiempo limitado. Luego ajusta reglas.
+    // 3) Ve a: ⚙️ Project settings (Configuración del proyecto) > pestaña "Your apps"
+    //    > botón "</>" (Web). Registra la app (nombre libre). Te mostrará un objeto
+    //    firebaseConfig. COPIA esos valores y pégalos abajo en `firebaseConfig`.
+    //    Muy importante: usa el `databaseURL` que te muestra (ej. https://xxxx-default-rtdb.firebaseio.com).
+    // 4) Reglas recomendadas para empezar (Realtime Database > Rules):
+    //    {
+    //      "rules": {
+    //        ".read": true,
+    //        ".write": true
     //      }
-    //    (Esto permite que cualquiera con el enlace ?editar=1 guarde.
-    //     Para más seguridad, usa Authentication de Firebase.)
-    // 5) Guarda este archivo y súbelo a GitHub. ¡Listo! Todos los cambios
-    //    se sincronizarán en tiempo real.
+    //    }
+    //    Esto permite que cualquier persona que abra el sitio pueda leer y que
+    //    quien tenga acceso al modo edición (?editar=1) pueda guardar. Para más
+    //    seguridad, implementa Firebase Authentication más adelante.
+    // 5) Guarda este archivo (index.html) y súbelo a GitHub Pages. Listo:
+    //    al abrir con ?editar=1, al presionar "💾 Guardar Cambios" se sube a la nube
+    //    y todos los dispositivos reciben la actualización en tiempo real.
     //
-    // Si dejas los valores como "TU_..." el catálogo seguirá funcionando
-    // SOLO en modo local (como antes, usando localStorage).
+    // Si dejas los valores como "TU_..." el sitio funciona SOLO en local
+    // (localStorage), como antes (no se sincroniza entre dispositivos).
     // ============================================================
     const firebaseConfig = {
       apiKey: "TU_API_KEY",
@@ -2120,7 +2119,7 @@ h1, h2, h3, h4 {
       messagingSenderId: "TU_SENDER_ID",
       appId: "TU_APP_ID"
     };
-    // Nombre de la "carpeta" donde se guardan los datos en la base de datos.
+    // Ruta (nodo) en Realtime Database donde se guardan los datos del catálogo.
     const CATALOGO_ID = "novastore_catalogo_v1";
     // ============================================================
 
@@ -2718,11 +2717,6 @@ h1, h2, h3, h4 {
       renderProducts();
       renderHero();
       applySettings();
-
-      // Sync to cloud
-      if (useFirebase && catalogRef && !applyingRemote) {
-        saveToCloud();
-      }
     }
 
     function saveToCloud(showMsg) {
@@ -2776,7 +2770,8 @@ h1, h2, h3, h4 {
           } else if (products && typeof products === 'object') {
             // Firebase can turn arrays into objects
             state.products = Object.keys(products).map(function(k){ return ensureProductImage(normalizeProduct(Object.assign({}, products[k]))); });
-            // preserve original order if ids were numeric-ish not reliable; sort by id desc as fallback
+            // Try to preserve a stable order by id
+            state.products.sort(function(a,b){ return Number(a.id) - Number(b.id); });
           }
           if (val.settings && typeof val.settings === 'object') {
             state.settings = Object.assign({}, DEFAULT_SETTINGS, val.settings);
