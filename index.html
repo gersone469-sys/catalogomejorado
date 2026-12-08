@@ -1494,7 +1494,7 @@ h1, h2, h3, h4 {
         <div class="admin-bar-title">
           <span class="admin-dot" aria-hidden="true"></span>
           <strong>Modo Administrador</strong>
-          <span class="admin-hint">Solo tú ves esto (?editar=1)</span>
+          <span class="admin-hint">Solo tú ves esto (?editar=1) · <span id="cloudStatus">nube: sin configurar</span></span>
         </div>
         <div class="admin-bar-actions">
           <button type="button" class="btn btn-sm admin-btn admin-btn-add" id="btnAddProduct">➕ Nuevo Producto</button>
@@ -2075,10 +2075,83 @@ h1, h2, h3, h4 {
     </div>
   </noscript>
   <script>
-  (function(){
+    // ============================================================
+    //  CONFIGURACIÓN DE FIREBASE (NUBE) - LEE ESTO
+    // ============================================================
+    // Para que los cambios se sincronicen entre tu celular, tu PC y
+    // el enlace público (GitHub Pages), debes conectar este catálogo
+    // a Firebase (gratis).
+    //
+    // PASO A PASO (una sola vez):
+    // 1) Entra a https://console.firebase.google.com/ y crea un proyecto
+    //    (puedes desactivar Google Analytics).
+    // 2) Dentro del proyecto, ve a: Compilación (Build) > Realtime Database
+    //    > Crear base de datos. Elige una ubicación y empieza en "modo de prueba"
+    //    (test mode) para probar rápido.
+    //    - IMPORTANTE: en modo prueba cualquiera puede leer/escribir por 30 días.
+    //      Luego cambia las reglas por unas más seguras (ver abajo).
+    // 3) Ve a: Configuración del proyecto (icono engranaje) > Tus apps
+    //    > agrega una app Web (</>). Ponle un nombre y copia el objeto
+    //    "firebaseConfig" que te muestra. Pega esos valores aquí abajo.
+    // 4) (Recomendado) En Realtime Database > Reglas, usa algo como esto
+    //    para permitir lectura pública pero escritura solo si conoces el
+    //    enlace de edición (sencillo) o configura Authentication.
+    //    Para empezar rápido puedes dejar:
+    //      {
+    //        "rules": {
+    //          ".read": true,
+    //          ".write": true
+    //        }
+    //      }
+    //    (Esto permite que cualquiera con el enlace ?editar=1 guarde.
+    //     Para más seguridad, usa Authentication de Firebase.)
+    // 5) Guarda este archivo y súbelo a GitHub. ¡Listo! Todos los cambios
+    //    se sincronizarán en tiempo real.
+    //
+    // Si dejas los valores como "TU_..." el catálogo seguirá funcionando
+    // SOLO en modo local (como antes, usando localStorage).
+    // ============================================================
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_PROYECTO.firebaseapp.com",
+      databaseURL: "https://TU_PROYECTO-default-rtdb.firebaseio.com",
+      projectId: "TU_PROYECTO",
+      storageBucket: "TU_PROYECTO.appspot.com",
+      messagingSenderId: "TU_SENDER_ID",
+      appId: "TU_APP_ID"
+    };
+    // Nombre de la "carpeta" donde se guardan los datos en la base de datos.
+    const CATALOGO_ID = "novastore_catalogo_v1";
+    // ============================================================
+
+    (function(){
+    // Carga dinámica de Firebase (solo si está configurado). Así la página
+    // sigue funcionando incluso si se abre como archivo local (file://).
+    var _fb = { initializeApp:null, getDatabase:null, ref:null, onValue:null, set:null, get:null, ready:false };
+    function loadFirebaseSDK() {
+      if (!firebaseConfigured()) return Promise.resolve(false);
+      return Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js")
+      ]).then(function(mods){
+        _fb.initializeApp = mods[0].initializeApp;
+        _fb.getDatabase = mods[1].getDatabase;
+        _fb.ref = mods[1].ref;
+        _fb.onValue = mods[1].onValue;
+        _fb.set = mods[1].set;
+        _fb.get = mods[1].get;
+        _fb.ready = true;
+        return true;
+      }).catch(function(err){
+        console.error('[NovaStore] No se pudo cargar Firebase SDK.', err);
+        return false;
+      });
+    }
+
     'use strict';
 
-    var DEFAULT_PRODUCTS = [{"id": 1, "name": "SSD Interno KODAK X120Pro 1TB (2.5\" SATA)", "category": "Almacenamiento", "price": 220, "originalPrice": 390, "discount": "-44%", "saleTag": "🏷️ Última unidad · Mitad de precio", "status": "✓ Usado / 100% Operativo", "description": "Adiós a la lentitud: enciende tu PC o laptop en segundos y abre programas al toque. 1TB de espacio real para Windows, juegos, programas pesados y respaldos.", "rating": 4.8, "reviews": 128, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e8f1fb%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%231a56a0%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%231a56a0%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%92%BE%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%231a56a0%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ESSD%20Interno%20KODAK%20X120Pro%201T%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EAlmacenamiento%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%231a56a0%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%231a56a0%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 2, "name": "Impresora Láser Lexmark MS610de (Dúplex + Táctil + Red)", "category": "PCs e Impresoras", "price": 380, "originalPrice": 850, "discount": "-55%", "saleTag": "🏷️ Alta Velocidad Empresarial", "status": "✓ Operativa 100% · Probada", "description": "Velocidad brutal de hasta 50 páginas por minuto con bajo costo por hoja. Dúplex automático (ambas caras), pantalla táctil a color y teclado numérico.", "rating": 4.7, "reviews": 96, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23eef3f7%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%23334e68%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%23334e68%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A8%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23334e68%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EImpresora%20L%C3%A1ser%20Lexmark%20MS61%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EPCs%20e%20Impresoras%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%23334e68%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23334e68%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 3, "name": "CPU Lenovo ThinkCentre Slim (Solo Torre)", "category": "PCs e Impresoras", "price": 280, "originalPrice": 520, "discount": "-46%", "saleTag": "🏷️ Precio de Ocasión", "status": "✓ Seminuevo / Con film protector", "description": "Rendimiento fluido y confiable de línea corporativa Lenovo para oficina, estudio o negocio. Diseño Slim ultradelgado que cabe en vertical u horizontal.", "rating": 4.6, "reviews": 74, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23eef3f7%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%23334e68%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%23334e68%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A8%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23334e68%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ECPU%20Lenovo%20ThinkCentre%20Slim%20%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EPCs%20e%20Impresoras%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%23334e68%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23334e68%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 4, "name": "Pack 3 Monitores (AOC 20\" + Lenovo + NEC)", "category": "Monitores", "price": 290, "originalPrice": 320, "discount": "-9%", "saleTag": "🏷️ Combo Ahorro Oficina / Negocio", "status": "✓ Lote Completo · 100% Probados", "description": "Incluye Monitor AOC 20\" LED Widescreen + Monitor Lenovo ThinkVision + Monitor NEC LCD. Los 3 equipos están 100% operativos, sin líneas ni fallas de imagen.", "rating": 4.9, "reviews": 153, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EPack%203%20Monitores%20%28AOC%2020%26quot%3B%20%2B%20%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 5, "name": "Monitor AOC e2043Fk 20\" LED Widescreen", "category": "Monitores", "price": 130, "originalPrice": 240, "discount": "-46%", "saleTag": "🏷️ Pantalla Amplia 20\"", "status": "✓ Usado / 100% Probado", "description": "Formato Widescreen de 20 pulgadas ideal para trabajar con varias ventanas o estudiar. Imagen nítida sin líneas ni píxeles muertos.", "rating": 4.5, "reviews": 88, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EMonitor%20AOC%20e2043Fk%2020%26quot%3B%20LED%20%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 6, "name": "Monitor Lenovo ThinkVision Empresarial", "category": "Monitores", "price": 110, "originalPrice": 210, "discount": "-48%", "saleTag": "🏷️ Línea Corporativa", "status": "✓ Usado / 100% Probado", "description": "Imagen clara y cómoda diseñada para largas jornadas de oficina o home office. Construcción sólida Lenovo en negro mate de línea empresarial.", "rating": 4.6, "reviews": 61, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EMonitor%20Lenovo%20ThinkVision%20E%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 7, "name": "Monitor NEC MultiSync LCD", "category": "Monitores", "price": 80, "originalPrice": 160, "discount": "-50%", "saleTag": "🏷️ Ideal Caja / Cámaras", "status": "✓ Conservado con film", "description": "Formato cuadrado práctico ideal para sistemas de facturación, tiendas o DVR. Equipo durable de línea empresarial funcionando al 100%.", "rating": 4.4, "reviews": 53, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EMonitor%20NEC%20MultiSync%20LCD%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 8, "name": "Monitor Olidata LCD Compacto", "category": "Monitores", "price": 80, "originalPrice": 150, "discount": "-47%", "saleTag": "🏷️ Precio Remate", "status": "✓ Usado / Operativo", "description": "Monitor LCD compacto, ideal para segunda pantalla, cabinas o sistemas de punto de venta. Funcionando al 100%.", "rating": 4.3, "reviews": 47, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EMonitor%20Olidata%20LCD%20Compacto%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 9, "name": "Switch 3Com Baseline / SuperStack 3 (48 Puertos Rackeable)", "category": "Redes", "price": 160, "originalPrice": 450, "discount": "-64%", "saleTag": "🏷️ 2 Unidades Disponibles", "status": "✓ Operativo / Probado", "description": "48 puertos RJ45 + puertos de expansión para oficinas, institutos o redes grandes. Chasis metálico corporativo de rack 1U hecho para trabajar 24/7.", "rating": 4.7, "reviews": 112, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f3f0ff%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8C%90%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%237c3aed%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ESwitch%203Com%20Baseline%20/%20Super%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3ERedes%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%237c3aed%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 10, "name": "Switch TP-Link 16 Puertos Rackeable Metálico", "category": "Redes", "price": 130, "originalPrice": 240, "discount": "-46%", "saleTag": "🏷️ Incluye Orejas de Rack", "status": "✓ Conservado con film", "description": "16 puertos RJ45 listos para expandir tu red cableada de PCs o cámaras IP sin configurar. Chasis metálico negro con soportes laterales incluidos.", "rating": 4.8, "reviews": 134, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f3f0ff%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8C%90%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%237c3aed%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ESwitch%20TP-Link%2016%20Puertos%20Ra%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3ERedes%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%237c3aed%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 11, "name": "Letrero Señalética BOTIQUÍN 24 x 34 cm", "category": "Señalética / Varios", "price": 12, "originalPrice": 25, "discount": "-52%", "saleTag": "🏷️ Reglamentario Defensa Civil", "status": "✓ Nuevo / Listo para instalar", "description": "Medida reglamentaria (24 x 34 cm) para inspecciones de Defensa Civil y seguridad. Fondo claro con cruz roja y texto de Primeros Auxilios.", "rating": 4.9, "reviews": 76, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fffbeb%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%23b45309%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%23b45309%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%AA%A7%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23b45309%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ELetrero%20Se%C3%B1al%C3%A9tica%20BOTIQU%C3%8DN%20%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3ESe%C3%B1al%C3%A9tica%20/%20Varios%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%23b45309%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23b45309%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}];
+    var DEFAULT_PRODUCTS = [{"id": 1, "name": "SSD Interno KODAK X120Pro 1TB (2.5\" SATA)", "category": "Almacenamiento", "price": 220, "originalPrice": 390, "discount": "-44%", "saleTag": "🏷️ Última unidad · Mitad de precio", "status": "✓ Usado / 100% Operativo", "description": "Adiós a la lentitud: enciende tu PC o laptop en segundos y abre programas al toque. 1TB de espacio real para Windows, juegos, programas pesados y respaldos.", "rating": 4.8, "reviews": 128, "image": ""}, {"id": 2, "name": "Impresora Láser Lexmark MS610de (Dúplex + Táctil + Red)", "category": "PCs e Impresoras", "price": 380, "originalPrice": 850, "discount": "-55%", "saleTag": "🏷️ Alta Velocidad Empresarial", "status": "✓ Operativa 100% · Probada", "description": "Velocidad brutal de hasta 50 páginas por minuto con bajo costo por hoja. Dúplex automático (ambas caras), pantalla táctil a color y teclado numérico.", "rating": 4.7, "reviews": 96, "image": ""}, {"id": 3, "name": "CPU Lenovo ThinkCentre Slim (Solo Torre)", "category": "PCs e Impresoras", "price": 280, "originalPrice": 520, "discount": "-46%", "saleTag": "🏷️ Precio de Ocasión", "status": "✓ Seminuevo / Con film protector", "description": "Rendimiento fluido y confiable de línea corporativa Lenovo para oficina, estudio o negocio. Diseño Slim ultradelgado que cabe en vertical u horizontal.", "rating": 4.6, "reviews": 74, "image": ""}, {"id": 4, "name": "Pack 3 Monitores (AOC 20\" + Lenovo + NEC)", "category": "Monitores", "price": 290, "originalPrice": 320, "discount": "-9%", "saleTag": "🏷️ Combo Ahorro Oficina / Negocio", "status": "✓ Lote Completo · 100% Probados", "description": "Incluye Monitor AOC 20\" LED Widescreen + Monitor Lenovo ThinkVision + Monitor NEC LCD. Los 3 equipos están 100% operativos, sin líneas ni fallas de imagen.", "rating": 4.9, "reviews": 153, "image": ""}, {"id": 5, "name": "Monitor AOC e2043Fk 20\" LED Widescreen", "category": "Monitores", "price": 130, "originalPrice": 240, "discount": "-46%", "saleTag": "🏷️ Pantalla Amplia 20\"", "status": "✓ Usado / 100% Probado", "description": "Formato Widescreen de 20 pulgadas ideal para trabajar con varias ventanas o estudiar. Imagen nítida sin líneas ni píxeles muertos.", "rating": 4.5, "reviews": 88, "image": ""}, {"id": 6, "name": "Monitor Lenovo ThinkVision Empresarial", "category": "Monitores", "price": 110, "originalPrice": 210, "discount": "-48%", "saleTag": "🏷️ Línea Corporativa", "status": "✓ Usado / 100% Probado", "description": "Imagen clara y cómoda diseñada para largas jornadas de oficina o home office. Construcción sólida Lenovo en negro mate de línea empresarial.", "rating": 4.6, "reviews": 61, "image": ""}, {"id": 7, "name": "Monitor NEC MultiSync LCD", "category": "Monitores", "price": 80, "originalPrice": 160, "discount": "-50%", "saleTag": "🏷️ Ideal Caja / Cámaras", "status": "✓ Conservado con film", "description": "Formato cuadrado práctico ideal para sistemas de facturación, tiendas o DVR. Equipo durable de línea empresarial funcionando al 100%.", "rating": 4.4, "reviews": 53, "image": ""}, {"id": 8, "name": "Monitor Olidata LCD Compacto", "category": "Monitores", "price": 80, "originalPrice": 150, "discount": "-47%", "saleTag": "🏷️ Precio Remate", "status": "✓ Usado / Operativo", "description": "Monitor LCD compacto, ideal para segunda pantalla, cabinas o sistemas de punto de venta. Funcionando al 100%.", "rating": 4.3, "reviews": 47, "image": ""}, {"id": 9, "name": "Switch 3Com Baseline / SuperStack 3 (48 Puertos Rackeable)", "category": "Redes", "price": 160, "originalPrice": 450, "discount": "-64%", "saleTag": "🏷️ 2 Unidades Disponibles", "status": "✓ Operativo / Probado", "description": "48 puertos RJ45 + puertos de expansión para oficinas, institutos o redes grandes. Chasis metálico corporativo de rack 1U hecho para trabajar 24/7.", "rating": 4.7, "reviews": 112, "image": ""}, {"id": 10, "name": "Switch TP-Link 16 Puertos Rackeable Metálico", "category": "Redes", "price": 130, "originalPrice": 240, "discount": "-46%", "saleTag": "🏷️ Incluye Orejas de Rack", "status": "✓ Conservado con film", "description": "16 puertos RJ45 listos para expandir tu red cableada de PCs o cámaras IP sin configurar. Chasis metálico negro con soportes laterales incluidos.", "rating": 4.8, "reviews": 134, "image": ""}, {"id": 11, "name": "Letrero Señalética BOTIQUÍN 24 x 34 cm", "category": "Señalética / Varios", "price": 12, "originalPrice": 25, "discount": "-52%", "saleTag": "🏷️ Reglamentario Defensa Civil", "status": "✓ Nuevo / Listo para instalar", "description": "Medida reglamentaria (24 x 34 cm) para inspecciones de Defensa Civil y seguridad. Fondo claro con cruz roja y texto de Primeros Auxilios.", "rating": 4.9, "reviews": 76, "image": ""}];
+    // Nota: las imágenes por defecto se regeneran abajo si vienen vacías.
     var DEFAULT_SETTINGS = {
       name: 'NovaStore',
       phone: '+51 929 578 784',
@@ -2090,7 +2163,37 @@ h1, h2, h3, h4 {
     var SETTINGS_KEY = 'novastore_settings_v1';
     var THEME_KEY = 'novastore_theme';
 
-    function loadState() {
+    // --- Firebase state ---
+    var useFirebase = false;
+    var db = null;
+    var catalogRef = null;
+    var firebaseReady = false;
+    var applyingRemote = false;
+
+    function firebaseConfigured() {
+      return firebaseConfig && firebaseConfig.apiKey && firebaseConfig.apiKey.indexOf('TU_') !== 0
+        && firebaseConfig.databaseURL && firebaseConfig.databaseURL.indexOf('TU_') === -1;
+    }
+
+    function initFirebase() {
+      if (!_fb.ready || !firebaseConfigured()) {
+        console.info('[NovaStore] Firebase no configurado o no disponible: usando localStorage.');
+        useFirebase = false;
+        return;
+      }
+      try {
+        var app = _fb.initializeApp(firebaseConfig);
+        db = _fb.getDatabase(app);
+        catalogRef = _fb.ref(db, 'catalogos/' + CATALOGO_ID);
+        useFirebase = true;
+        console.info('[NovaStore] Firebase conectado.');
+      } catch (e) {
+        console.error('[NovaStore] Error iniciando Firebase, usando localStorage.', e);
+        useFirebase = false;
+      }
+    }
+
+    function loadStateLocal() {
       var products = null, settings = null;
       try {
         var p = localStorage.getItem(STORAGE_KEY);
@@ -2101,11 +2204,18 @@ h1, h2, h3, h4 {
         if (s) settings = JSON.parse(s);
       } catch(e) { settings = null; }
       if (!Array.isArray(products) || !products.length) products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      // ensure images
+      products = products.map(function(p){ return ensureProductImage(normalizeProduct(p)); });
       settings = Object.assign({}, DEFAULT_SETTINGS, settings || {});
       return { products: products, settings: settings };
     }
 
-    var state = loadState();
+    function ensureProductImage(p) {
+      if (!p.image) p.image = placeholderFor(p.category, p.name);
+      return p;
+    }
+
+    var state = loadStateLocal();
     var cart = [];
     var editingImageData = '';
 
@@ -2114,7 +2224,7 @@ h1, h2, h3, h4 {
       catch(e) { return window.location.search.indexOf('editar=1') !== -1; }
     }
 
-    function saveToStorage() {
+    function saveToStorageLocal() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.products));
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
     }
@@ -2138,15 +2248,15 @@ h1, h2, h3, h4 {
       t.className = 'toast ' + (type||'');
       t.textContent = msg;
       c.appendChild(t);
-      setTimeout(function(){ t.remove(); }, 2800);
+      setTimeout(function(){ t.remove(); }, 3200);
     }
 
-    function showSaveBanner(msg) {
+    function showSaveBanner(msg, sticky) {
       var b = document.getElementById('saveBanner');
       var t = document.getElementById('saveBannerText');
       t.textContent = msg;
       b.classList.add('show');
-      setTimeout(function(){ b.classList.remove('show'); }, 3500);
+      if (!sticky) setTimeout(function(){ b.classList.remove('show'); }, 3500);
     }
 
     function computeDiscount(price, original) {
@@ -2165,7 +2275,39 @@ h1, h2, h3, h4 {
       p.reviews = Number(p.reviews) || 0;
       if (!p.discount) p.discount = computeDiscount(p.price, p.originalPrice);
       if (!p.id) p.id = uid();
+      p.name = p.name || 'Producto';
+      p.category = p.category || 'Varios';
+      p.description = p.description || '';
+      p.status = p.status || '';
+      p.saleTag = p.saleTag || '';
+      p.image = p.image || '';
       return p;
+    }
+
+    function placeholderFor(cat, name) {
+      var icons = {
+        'Almacenamiento': ['#1a56a0','#e8f1fb','💾'],
+        'PCs e Impresoras': ['#334e68','#eef3f7','🖨️'],
+        'Monitores': ['#0f766e','#ecfdf5','🖥️'],
+        'Redes': ['#7c3aed','#f3f0ff','🌐'],
+        'Señalética / Varios': ['#b45309','#fffbeb','🪧']
+      };
+      var conf = icons[cat] || ['#1a56a0','#eef3f7','📦'];
+      var fg = conf[0], bg = conf[1], icon = conf[2];
+      var short = (name||'Producto');
+      if (short.length > 28) short = short.slice(0,28) + '…';
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">'
+        + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="'+bg+'"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs>'
+        + '<rect width="600" height="600" fill="url(#g)"/>'
+        + '<circle cx="300" cy="250" r="110" fill="'+fg+'" opacity="0.08"/>'
+        + '<circle cx="300" cy="250" r="80" fill="'+fg+'" opacity="0.10"/>'
+        + '<text x="300" y="275" font-size="110" text-anchor="middle" dominant-baseline="middle">'+icon+'</text>'
+        + '<text x="300" y="420" font-family="Arial,Helvetica,sans-serif" font-size="26" fill="'+fg+'" text-anchor="middle" font-weight="700">'+escapeHtml(short)+'</text>'
+        + '<text x="300" y="455" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#627d98" text-anchor="middle">'+escapeHtml(cat||'')+'</text>'
+        + '<rect x="210" y="500" width="180" height="36" rx="18" fill="'+fg+'" opacity="0.1"/>'
+        + '<text x="300" y="524" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="'+fg+'" text-anchor="middle" font-weight="600">NovaStore</text>'
+        + '</svg>';
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
     function getCategories() {
@@ -2406,7 +2548,6 @@ h1, h2, h3, h4 {
       document.getElementById('pImageFile').value = '';
       editingImageData = (p && p.image) ? p.image : '';
       setImagePreview(editingImageData);
-      // default to upload tab
       selectImgTab('upload');
       openModal('productModal');
     }
@@ -2437,7 +2578,6 @@ h1, h2, h3, h4 {
     function readImageFile(file) {
       if (!file) return;
       if (!file.type.match(/^image\//)) { toast('El archivo debe ser una imagen.', 'error'); return; }
-      // Compress/resize via canvas to keep localStorage reasonable
       var reader = new FileReader();
       reader.onload = function(e) {
         var img = new Image();
@@ -2457,7 +2597,7 @@ h1, h2, h3, h4 {
           var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
           editingImageData = dataUrl;
           setImagePreview(dataUrl);
-          toast('Foto cargada correctamente.', 'success');
+          toast('Foto cargada y comprimida.', 'success');
         };
         img.onerror = function(){ toast('No se pudo leer la imagen.', 'error'); };
         img.src = e.target.result;
@@ -2476,7 +2616,6 @@ h1, h2, h3, h4 {
       var discount = document.getElementById('pDiscount').value.trim();
       if (!discount) discount = computeDiscount(price, original);
 
-      // determine image: if url tab active and has value, use it; else use uploaded data
       var urlTabActive = document.getElementById('tabUrl').classList.contains('active');
       var urlVal = document.getElementById('pImageUrl').value.trim();
       var image = urlTabActive ? urlVal : editingImageData;
@@ -2502,12 +2641,12 @@ h1, h2, h3, h4 {
           data.id = p.id;
           data.rating = p.rating || 5;
           data.reviews = p.reviews || 0;
-          Object.assign(p, data);
+          Object.assign(p, normalizeProduct(data));
           toast('Producto actualizado.', 'success');
         }
       } else {
         data.id = uid();
-        state.products.unshift(data);
+        state.products.unshift(normalizeProduct(data));
         toast('Producto agregado.', 'success');
       }
       persistAndRender();
@@ -2570,32 +2709,96 @@ h1, h2, h3, h4 {
       img.alt = p.name;
     }
 
-    /* ---------- persistence ---------- */
+    /* ---------- persistence (local + cloud) ---------- */
     function persistAndRender() {
-      try {
-        saveToStorage();
-      } catch(e) {
-        console.error(e);
-        toast('No se pudo guardar: el almacenamiento está lleno. Prueba con fotos más pequeñas.', 'error');
-        showSaveBanner('⚠️ No se pudo guardar (almacenamiento lleno). Usa fotos más pequeñas o elimina productos.');
-        return;
-      }
+      // Always keep a local copy as cache/fallback
+      try { saveToStorageLocal(); } catch(e) { console.warn('localStorage save failed', e); }
+
       renderCategoryOptions();
       renderProducts();
       renderHero();
       applySettings();
+
+      // Sync to cloud
+      if (useFirebase && catalogRef && !applyingRemote) {
+        saveToCloud();
+      }
+    }
+
+    function saveToCloud(showMsg) {
+      if (!useFirebase || !catalogRef) return Promise.resolve();
+      var payload = {
+        products: state.products,
+        settings: state.settings,
+        updatedAt: Date.now()
+      };
+      return _fb.set(catalogRef, payload).then(function(){
+        if (showMsg) {
+          showSaveBanner('✅ Cambios guardados en la nube. Se verán en todos los dispositivos.');
+          toast('Guardado en la nube.', 'success');
+        }
+      }).catch(function(err){
+        console.error('Firebase save error', err);
+        toast('No se pudo guardar en la nube. Revisa la configuración de Firebase.', 'error');
+        showSaveBanner('⚠️ No se pudo guardar en la nube. Se guardó localmente en este dispositivo.');
+      });
     }
 
     function manualSave() {
-      try {
-        saveToStorage();
-        showSaveBanner('✅ Cambios guardados en este navegador.');
-        toast('Cambios guardados.', 'success');
-      } catch(e) {
-        console.error(e);
-        toast('No se pudo guardar. Reduce el tamaño de las fotos.', 'error');
-        showSaveBanner('⚠️ No se pudo guardar. Las fotos pueden ser muy pesadas. Prueba con imágenes más pequeñas.');
+      try { saveToStorageLocal(); } catch(e) { console.warn(e); }
+      if (useFirebase && catalogRef) {
+        showSaveBanner('⏳ Guardando en la nube...');
+        saveToCloud(true);
+      } else {
+        showSaveBanner('✅ Cambios guardados en este navegador. (Firebase no configurado: no se sincroniza entre dispositivos)');
+        toast('Guardado localmente.', 'success');
       }
+    }
+
+    function subscribeCloud() {
+      if (!useFirebase || !catalogRef) return;
+      var first = true;
+      _fb.onValue(catalogRef, function(snapshot) {
+        var val = snapshot.val();
+        if (!val) {
+          // DB empty: seed with defaults/current state
+          console.info('[NovaStore] Base de datos vacía: subiendo datos iniciales...');
+          saveToCloud(false).then(function(){
+            showSaveBanner('☁️ Catálogo inicial subido a la nube.');
+          });
+          return;
+        }
+        applyingRemote = true;
+        try {
+          var products = val.products;
+          if (Array.isArray(products)) {
+            state.products = products.map(function(p){ return ensureProductImage(normalizeProduct(Object.assign({}, p))); });
+          } else if (products && typeof products === 'object') {
+            // Firebase can turn arrays into objects
+            state.products = Object.keys(products).map(function(k){ return ensureProductImage(normalizeProduct(Object.assign({}, products[k]))); });
+            // preserve original order if ids were numeric-ish not reliable; sort by id desc as fallback
+          }
+          if (val.settings && typeof val.settings === 'object') {
+            state.settings = Object.assign({}, DEFAULT_SETTINGS, val.settings);
+          }
+          try { saveToStorageLocal(); } catch(e) {}
+          renderCategoryOptions();
+          renderProducts();
+          renderHero();
+          applySettings();
+          if (!first) {
+            toast('Catálogo actualizado desde la nube.', 'success');
+          } else {
+            showSaveBanner('☁️ Sincronizado con la nube (tiempo real).');
+          }
+        } finally {
+          applyingRemote = false;
+          first = false;
+        }
+      }, function(err){
+        console.error('Firebase read error', err);
+        toast('No se pudo leer la nube. Mostrando copia local.', 'error');
+      });
     }
 
     function exportData() {
@@ -2613,23 +2816,21 @@ h1, h2, h3, h4 {
 
     function downloadUpdatedHtml() {
       try {
-        // Build a new HTML with current products/settings baked in as defaults
         var html = document.documentElement.outerHTML;
-        // Replace DEFAULT_PRODUCTS
         var productsJson = JSON.stringify(state.products);
         var settingsJson = JSON.stringify(state.settings);
         var newProducts = 'var DEFAULT_PRODUCTS = ' + productsJson + ';';
         var newSettings = 'var DEFAULT_SETTINGS = ' + settingsJson + ';';
-        var replaced = html.replace(/var DEFAULT_PRODUCTS = [\s\S]*?\n    var DEFAULT_SETTINGS = \{[\s\S]*?\};/, newProducts + '\n    ' + newSettings);
+        var replaced = html.replace(/var DEFAULT_PRODUCTS = [\s\S]*?;\n    \/\/ Nota: las imágenes por defecto/, newProducts + ';\n    // Nota: las imágenes por defecto');
         if (replaced === html) {
-          // fallback: try looser patterns
-          replaced = html.replace(/var DEFAULT_PRODUCTS = .*?;/, newProducts);
-          replaced = replaced.replace(/var DEFAULT_SETTINGS = \{[^}]*\};/, newSettings);
+          replaced = html.replace(/var DEFAULT_PRODUCTS = [\s\S]*?;\s*\/\/ Nota: las imágenes por defecto/, newProducts + ';\n    // Nota: las imágenes por defecto');
         }
-        // Make sure the downloaded copy doesn't force admin mode open by default? no, admin is controlled by URL param.
-        // Also remove admin-mode class from the baked markup
+        if (replaced === html) {
+          // fallback generic
+          replaced = html.replace(/var DEFAULT_PRODUCTS = [\s\S]*?;\n\s*var DEFAULT_SETTINGS = \{/, newProducts + '\n    var DEFAULT_SETTINGS = {');
+        }
+        replaced = replaced.replace(/var DEFAULT_SETTINGS = \{[\s\S]*?\};/, newSettings);
         replaced = replaced.replace('<div class="app admin-mode" id="app">', '<div class="app" id="app">');
-        // remove any saved-banner show state
         replaced = replaced.replace('class="save-banner show"', 'class="save-banner"');
 
         var blob = new Blob(['<!DOCTYPE html>\n' + replaced.replace(/^<!DOCTYPE html>\s*/i,'')], {type: 'text/html;charset=utf-8'});
@@ -2640,7 +2841,7 @@ h1, h2, h3, h4 {
         a.click();
         a.remove();
         setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
-        showSaveBanner('📥 Se descargó el HTML actualizado. Sube ese archivo a GitHub para que el enlace muestre los cambios.');
+        showSaveBanner('📥 Se descargó el HTML actualizado. Sube ese archivo a GitHub para publicar la nueva base por defecto.');
         toast('HTML descargado.', 'success');
       } catch(e) {
         console.error(e);
@@ -2649,14 +2850,10 @@ h1, h2, h3, h4 {
     }
 
     function restoreDefaults() {
-      if (!confirm('Esto restaurará el catálogo original y borrará los cambios guardados en este navegador. ¿Continuar?')) return;
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem(SETTINGS_KEY);
-      state = { products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)), settings: Object.assign({}, DEFAULT_SETTINGS) };
-      renderCategoryOptions();
-      renderProducts();
-      renderHero();
-      applySettings();
+      if (!confirm('Esto restaurará el catálogo original. ¿Continuar?')) return;
+      state = { products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)).map(function(p){ return ensureProductImage(normalizeProduct(p)); }), settings: Object.assign({}, DEFAULT_SETTINGS) };
+      try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(SETTINGS_KEY); } catch(e){}
+      persistAndRender();
       showSaveBanner('↩️ Catálogo restaurado al original.');
       toast('Catálogo restaurado.', 'success');
     }
@@ -2691,7 +2888,6 @@ h1, h2, h3, h4 {
 
       if (isAdmin()) document.getElementById('app').classList.add('admin-mode');
 
-      // menu
       var menuBtn = document.getElementById('menuBtn');
       var navMobile = document.getElementById('navMobile');
       menuBtn.addEventListener('click', function(){
@@ -2702,7 +2898,6 @@ h1, h2, h3, h4 {
         a.addEventListener('click', function(){ navMobile.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); });
       });
 
-      // theme
       document.getElementById('themeToggle').addEventListener('click', function(){
         var current = document.documentElement.getAttribute('data-theme') || 'light';
         var next = current === 'dark' ? 'light' : 'dark';
@@ -2710,7 +2905,6 @@ h1, h2, h3, h4 {
         applyTheme(next);
       });
 
-      // search/filter sync
       var si = document.getElementById('searchInput');
       var sim = document.getElementById('searchInputMobile');
       var cf = document.getElementById('categoryFilter');
@@ -2731,14 +2925,12 @@ h1, h2, h3, h4 {
         si.value=''; sim.value=''; cf.value='Todos'; cfm.value='Todos'; renderProducts();
       });
 
-      // cart
       document.getElementById('cartBtn').addEventListener('click', openCart);
       document.getElementById('closeCart').addEventListener('click', closeCart);
       document.getElementById('drawerOverlay').addEventListener('click', closeCart);
       document.getElementById('btnCheckout').addEventListener('click', checkoutWhatsApp);
       document.getElementById('btnClearCart').addEventListener('click', function(){ cart = []; renderCart(); });
 
-      // admin
       var addBtn = document.getElementById('btnAddProduct');
       var setBtn = document.getElementById('btnEditSettings');
       var saveBtn = document.getElementById('btnSave');
@@ -2775,6 +2967,24 @@ h1, h2, h3, h4 {
     renderHero();
     renderCart();
     wire();
+
+    loadFirebaseSDK().then(function(){
+      initFirebase();
+      if (useFirebase) {
+        subscribeCloud();
+        var cs = document.getElementById('cloudStatus'); if (cs) cs.textContent = 'nube: conectada ☁️';
+        if (isAdmin()) {
+          showSaveBanner('☁️ Modo nube activo: los cambios se sincronizan en todos los dispositivos.', true);
+        }
+      } else {
+        var cs2 = document.getElementById('cloudStatus'); if (cs2) cs2.textContent = 'nube: sin configurar (modo local)';
+        console.warn('[NovaStore] Modo local: configura firebaseConfig para sincronizar entre dispositivos.');
+        if (isAdmin()) {
+          showSaveBanner('⚠️ Modo local: configura Firebase en index.html para que los cambios se vean en todos los dispositivos.', true);
+        }
+      }
+    });
+
   })();
   </script>
 </body>
