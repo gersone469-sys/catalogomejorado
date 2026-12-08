@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NovaStore - Tecnología de oficina y computación con precios de oferta. Envío a todo el Perú.">
+  <meta name="theme-color" content="#1a56a0">
+  <meta property="og:title" content="NovaStore — Tecnología con ofertas reales">
+  <meta property="og:description" content="Equipos de cómputo, redes, monitores y accesorios con precios de oferta. Escríbenos por WhatsApp.">
+  <meta property="og:type" content="website">
+  <title>NovaStore — Tecnología con ofertas reales</title>
+  <style>
+/* =========================================================================
+   NovaStore — CSS moderno puro
+   Variables CSS · Flexbox · CSS Grid · Mobile-First · Transiciones suaves
+   ========================================================================= */
+
+/* ----------------------------- Temas ----------------------------- */
+:root {
+  /* Paleta base (modo claro) */
+  --bg: #f8fafc;
+  --bg-alt: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --primary: #059669;
+  --primary-strong: #047857;
+  --primary-soft: #ecfdf5;
+  --primary-contrast: #ffffff;
+
+  --accent: #f59e0b;
+  --accent-soft: #fffbeb;
+  --danger: #e11d48;
+  --danger-soft: #fff1f2;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-primary: 0 8px 22px -6px rgba(5, 150, 105, 0.45);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --nav-h: 68px;
+  --container: 1280px;
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Modo oscuro */
+[data-theme='dark'] {
+  --bg: #0b1120;
+  --bg-alt: #0f172a;
+  --surface: #131c2e;
+  --surface-2: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #233044;
+  --border-strong: #334155;
+
+  --primary: #10b981;
+  --primary-strong: #34d399;
+  --primary-soft: #0f2a22;
+  --primary-contrast: #052e23;
+
+  --accent: #fbbf24;
+  --accent-soft: #2a230f;
+  --danger: #fb7185;
+  --danger-soft: #2a1418;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-primary: 0 8px 22px -6px rgba(16, 185, 129, 0.4);
+}
+
+/* ----------------------------- Reset ----------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  /* Scroll vertical siempre disponible */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+body {
+  /* Scroll vertical siempre disponible */
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* ----------------------------- Utilidades ----------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.section {
+  padding-block: 48px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 12px;
+}
+
+.section-head {
+  margin-bottom: 28px;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  margin-bottom: 6px;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ----------------------------- Botones ----------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: transform var(--transition), background-color var(--transition),
+    box-shadow var(--transition), border-color var(--transition), color var(--transition);
+  white-space: nowrap;
+}
+
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  box-shadow: var(--shadow-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-strong);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.btn-link {
+  color: var(--text-muted);
+  padding: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.btn-link:hover { color: var(--danger); }
+
+.btn-block { width: 100%; }
+.btn-lg { padding: 13px 24px; font-size: 1rem; }
+.btn-sm { padding: 8px 12px; font-size: 0.82rem; }
+
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 1.15rem;
+  transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+.icon-btn:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* ============================ NAVBAR ============================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg-alt) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--nav-h);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.brand-name { letter-spacing: -0.02em; }
+.brand-accent { color: var(--primary); }
+
+/* Búsqueda */
+.nav-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 200px;
+  min-width: 150px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  font-size: 0.9rem;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 34px 10px 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.search-clear {
+  position: absolute;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-clear:hover { background: var(--surface-2); color: var(--text); }
+
+/* Categoría */
+.nav-category { flex-shrink: 0; }
+
+.category-select {
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.88rem;
+  max-width: 190px;
+  transition: border-color var(--transition);
+}
+.category-select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Acciones */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(225, 29, 72, 0.4);
+  animation: pop 0.2s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  100% { transform: scale(1); }
+}
+
+.menu-btn { display: none; }
+
+/* Menú móvil */
+.nav-mobile {
+  display: none;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition);
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+.nav-mobile.open { max-height: 320px; }
+.nav-mobile-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 14px;
+}
+.mobile-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.mobile-links a { color: var(--text-muted); }
+.mobile-links a:hover { color: var(--primary); }
+
+/* ============================ HERO ============================ */
+.hero {
+  padding-top: calc(var(--nav-h) + 40px);
+  padding-bottom: 48px;
+  background:
+    radial-gradient(1100px 420px at 85% -10%, var(--primary-soft), transparent 60%),
+    radial-gradient(900px 400px at -10% 110%, var(--accent-soft), transparent 55%),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.hero-eyebrow { margin-bottom: 16px; }
+
+.hero-title {
+  font-size: clamp(1.9rem, 5.5vw, 3.2rem);
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.hero-highlight { color: var(--primary); }
+
+.hero-sub {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 540px;
+  margin-bottom: 24px;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+/* Métricas de confianza */
+.hero-metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.metric-icon {
+  font-size: 1.4rem;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-soft);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.metric-title { display: block; font-size: 0.92rem; font-weight: 700; }
+.metric-text { display: block; font-size: 0.82rem; color: var(--text-muted); }
+
+/* Visual */
+.hero-visual { position: relative; }
+
+.hero-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  max-width: 420px;
+  margin-inline: auto;
+  transition: transform var(--transition);
+}
+.hero-card:hover { transform: translateY(-4px); }
+
+.hero-card-img {
+  background: var(--surface-2);
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.hero-card-img img { width: 100%; height: 100%; object-fit: contain; }
+
+.hero-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+}
+.hero-card-body strong { font-size: 1.05rem; }
+.hero-price { color: var(--primary); font-weight: 800; font-size: 1.2rem; }
+
+.hero-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--accent);
+  color: #1a1a1a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-float {
+  position: absolute;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+}
+.hero-float-1 { bottom: -14px; left: 8px; }
+.hero-float-2 { top: -12px; right: 8px; }
+
+/* ============================ CATÁLOGO ============================ */
+.catalog { scroll-margin-top: var(--nav-h); }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr;              /* Mobile-First */
+  gap: 20px;
+}
+
+/* ============================ PRODUCT CARD ============================ */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
+}
+
+.product-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+.product-card:hover .product-media img { transform: scale(1.05); }
+
+.product-tags {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.badge-off {
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+
+.sale-tag {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+}
+.sale-tag-media {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.quickview-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 2;
+  background: color-mix(in srgb, #0f172a 78%, transparent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--transition), transform var(--transition);
+}
+.product-card:hover .quickview-btn,
+.quickview-btn:focus { opacity: 1; transform: translateY(0); }
+
+.product-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 8px;
+  flex: 1;
+}
+
+.product-cat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.product-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: color var(--transition);
+  /* recorte a 2 líneas */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.product-name:hover { color: var(--primary); }
+
+/* ----------------------------- Estrellas ----------------------------- */
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+.stars-icons { display: inline-flex; gap: 1px; }
+.star { color: var(--border-strong); font-size: 0.95rem; line-height: 1; }
+.star.filled { color: var(--accent); }
+.stars.size-sm .star { font-size: 0.82rem; }
+.rating-num { font-weight: 700; color: var(--text); }
+.rating-count { color: var(--text-muted); }
+
+/* ----------------------------- Precios ----------------------------- */
+.price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.price-current { font-size: 1.3rem; font-weight: 900; color: var(--primary); letter-spacing: -0.02em; }
+.price-original { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; }
+
+.product-status { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
+
+.product-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  /* recorte a 3 líneas */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px 16px;
+  margin-top: auto;
+}
+.product-footer .btn { flex: 1 1 auto; }
+.product-footer .product-wa { flex: 1 1 100%; }
+
+/* ----------------------------- Cantidad ----------------------------- */
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface);
+}
+.qty-control button {
+  width: 34px;
+  height: 34px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: var(--surface-2);
+  transition: background-color var(--transition), color var(--transition);
+}
+.qty-control button:hover { background: var(--primary); color: var(--primary-contrast); }
+.qty-control input {
+  width: 46px;
+  height: 34px;
+  text-align: center;
+  border: none;
+  border-inline: 1px solid var(--border);
+  background: var(--surface);
+  -moz-appearance: textfield;
+}
+.qty-control input::-webkit-outer-spin-button,
+.qty-control input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ----------------------------- Empty state ----------------------------- */
+.empty-state {
+  text-align: center;
+  padding: 56px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+}
+.empty-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.empty-state h3 { margin-bottom: 6px; }
+.empty-state p { color: var(--text-muted); margin-bottom: 18px; }
+
+/* ============================ MODAL ============================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(2, 6, 23, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.18s ease;
+  overflow-y: auto;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+
+.modal {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  overflow-y: auto;
+  animation: scaleIn 0.18s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition), transform var(--transition);
+}
+.modal-close:hover { background: var(--danger-soft); color: var(--danger); transform: rotate(90deg); }
+
+/* ----------------------------- Vista rápida ----------------------------- */
+.quickview { max-width: 880px; }
+
+.quickview-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.quickview-media {
+  background: var(--surface-2);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  overflow: hidden;
+}
+.quickview-media img { width: 100%; height: 100%; object-fit: cover; }
+
+.quickview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+}
+
+.quickview-title { font-size: 1.25rem; }
+.quickview-desc { font-size: 0.9rem; color: var(--text-muted); }
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.feature-list li { padding-left: 18px; position: relative; }
+.feature-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.qty-label { font-weight: 600; font-size: 0.9rem; }
+
+/* ============================ CART DRAWER ============================ */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(2, 6, 23, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+.drawer-overlay.open { opacity: 1; visibility: visible; }
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 160;
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--transition);
+}
+.cart-drawer.open { transform: translateX(0); }
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.drawer-header h3 { font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+.drawer-count {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  font-size: 0.75rem;
+  border-radius: var(--radius-pill);
+  padding: 2px 9px;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--text-muted);
+}
+.drawer-empty p { font-weight: 700; color: var(--text); }
+.drawer-empty .btn { margin-top: 8px; }
+
+/* Item del carrito */
+.cart-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.cart-item-media {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface);
+  flex-shrink: 0;
+}
+.cart-item-media img { width: 100%; height: 100%; object-fit: cover; }
+.cart-item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cart-item-name { font-size: 0.88rem; font-weight: 700; line-height: 1.25; }
+.cart-item-price { font-size: 0.78rem; color: var(--text-muted); }
+.cart-item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.cart-item-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.cart-item-total { font-size: 0.95rem; color: var(--primary); }
+.remove-btn { font-size: 0.72rem; color: var(--danger); font-weight: 700; }
+.remove-btn:hover { text-decoration: underline; }
+
+.drawer-footer {
+  border-top: 1px solid var(--border);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--bg-alt);
+}
+
+/* Descuento */
+.discount-box { display: flex; flex-direction: column; gap: 6px; }
+.discount-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+.discount-input-row { display: flex; gap: 8px; }
+.discount-box input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  text-transform: uppercase;
+  background: var(--surface);
+}
+.discount-box input:focus { outline: none; border-color: var(--primary); }
+.discount-msg { font-size: 0.8rem; font-weight: 600; }
+.discount-msg.ok { color: var(--primary); }
+.discount-msg.err { color: var(--danger); }
+.discount-hint { font-size: 0.76rem; color: var(--text-muted); }
+
+/* Resumen */
+.cart-summary { display: flex; flex-direction: column; gap: 8px; }
+.summary-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted); }
+.summary-row strong { color: var(--text); }
+.discount-amount { color: var(--primary); font-weight: 700; }
+.summary-total {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 2px;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.summary-total strong { font-size: 1.2rem; color: var(--primary); }
+.savings-note { font-size: 0.78rem; color: var(--primary); font-weight: 700; }
+.clear-btn { align-self: center; }
+
+/* ============================ CHECKOUT ============================ */
+.checkout { max-width: 980px; padding: 24px; }
+
+.checkout-header { margin-bottom: 18px; padding-right: 40px; }
+.checkout-header h3 { font-size: 1.3rem; margin-bottom: 4px; }
+.checkout-header p { color: var(--text-muted); font-size: 0.88rem; }
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+/* Formulario */
+.checkout-form { display: flex; flex-direction: column; gap: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.form-field { display: flex; flex-direction: column; gap: 5px; }
+.form-field label { font-size: 0.82rem; font-weight: 600; }
+.form-field input,
+.form-field select {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-field input:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.form-field input.invalid { border-color: var(--danger); }
+.form-field input.invalid:focus { box-shadow: 0 0 0 3px var(--danger-soft); }
+.field-error { font-size: 0.78rem; color: var(--danger); font-weight: 600; }
+
+/* Resumen checkout */
+.checkout-summary {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  height: fit-content;
+}
+.checkout-summary h4 { margin-bottom: 12px; }
+.checkout-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 240px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+}
+.checkout-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; }
+.checkout-item img { width: 44px; height: 44px; border-radius: var(--radius-sm); object-fit: cover; background: var(--surface); }
+.checkout-item-info { flex: 1; min-width: 0; }
+.checkout-item-name { display: block; font-weight: 600; line-height: 1.25; }
+.checkout-item-qty { font-size: 0.75rem; color: var(--text-muted); }
+
+/* Éxito */
+.checkout-success { text-align: center; padding: 16px 8px; }
+.success-icon { font-size: 3.2rem; margin-bottom: 10px; }
+.checkout-success h3 { font-size: 1.4rem; margin-bottom: 8px; }
+.checkout-success p { color: var(--text-muted); margin-bottom: 18px; }
+.order-box {
+  text-align: left;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.success-msg { color: var(--primary); font-weight: 600; font-size: 0.85rem; }
+.success-note { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; }
+
+/* ============================ FOOTER ============================ */
+.footer {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  padding-block: 40px 24px;
+  margin-top: 48px;
+}
+
+.footer-newsletter {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  margin-bottom: 36px;
+  box-shadow: var(--shadow-sm);
+}
+.newsletter-copy h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.newsletter-copy p { color: var(--text-muted); font-size: 0.88rem; }
+
+.newsletter-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.newsletter-form input {
+  flex: 1 1 200px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.newsletter-form input:focus { outline: none; border-color: var(--primary); }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;              /* Mobile-First */
+  gap: 28px;
+  padding-block: 8px 24px;
+}
+
+.footer-brand .brand { margin-bottom: 12px; }
+.footer-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px; max-width: 320px; }
+
+.social-links { display: flex; gap: 10px; }
+.social-link {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: color var(--transition), border-color var(--transition), transform var(--transition), background-color var(--transition);
+}
+.social-link:hover { color: var(--primary); border-color: var(--primary); transform: translateY(-3px); background: var(--primary-soft); }
+
+.footer-col h4 { font-size: 0.95rem; margin-bottom: 14px; }
+.footer-col ul { display: flex; flex-direction: column; gap: 9px; }
+.footer-col a { color: var(--text-muted); font-size: 0.88rem; transition: color var(--transition); }
+.footer-col a:hover { color: var(--primary); }
+.footer-legal { margin-top: 14px; gap: 6px; font-size: 0.8rem; }
+
+.contact-list li { color: var(--text-muted); font-size: 0.88rem; }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+/* ============================ RESPONSIVE ============================ */
+
+/* Tablet */
+@media (min-width: 640px) {
+  .container { padding-inline: 24px; }
+  .section { padding-block: 64px; }
+
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .hero-metrics { grid-template-columns: repeat(3, 1fr); }
+
+  .form-row { grid-template-columns: repeat(2, 1fr); }
+
+  .footer-newsletter { grid-template-columns: 1fr auto; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .quickview-media { aspect-ratio: auto; min-height: 320px; }
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
+  .checkout-grid { grid-template-columns: 1.4fr 1fr; }
+  .quickview-grid { grid-template-columns: 1fr 1fr; }
+  .quickview-media { border-radius: var(--radius-xl) 0 0 var(--radius-xl); min-height: 380px; }
+}
+
+@media (min-width: 1024px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+}
+
+/* Móvil: navbar compacta */
+@media (max-width: 767px) {
+  /* En móvil ocultamos la búsqueda/categoría de la barra principal y usamos el menú */
+  .navbar-inner .nav-search { display: none; }
+  .navbar-inner .nav-category { display: none; }
+  .menu-btn { display: inline-flex; }
+  .nav-mobile { display: block; }
+
+  /* Botón de vista rápida siempre visible en táctil */
+  .quickview-btn { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduce animaciones si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================ WHATSAPP ============================ */
+.btn-whatsapp {
+  background: #25d366;
+  color: #fff;
+  border: 1px solid #1faa52;
+  box-shadow: 0 8px 22px -6px rgba(37, 211, 102, 0.45);
+}
+.btn-whatsapp:hover { background: #1faa52; transform: translateY(-2px); }
+
+/* ============================ ADMIN MODE ============================ */
+/* Fondo sutil para indicar modo edición */
+.app.admin-mode { padding-top: 0; }
+/* Evita doble espacio con la barra fija + barra admin */
+.app.admin-mode .hero { padding-top: 40px; }
+
+/* Barra flotante de administrador */
+.admin-bar {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 120;
+  margin-top: var(--nav-h);
+  background: linear-gradient(90deg, #1e293b, #0f172a);
+  color: #f8fafc;
+  border-bottom: 2px solid var(--accent);
+  box-shadow: var(--shadow-md);
+}
+.admin-bar-inner {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.admin-bar-title { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.admin-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+.admin-hint {
+  font-size: 0.72rem; font-weight: 600;
+  background: rgba(255,255,255,0.12);
+  padding: 2px 8px; border-radius: var(--radius-pill);
+  font-family: ui-monospace, monospace;
+}
+.admin-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.admin-btn { border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: #fff; }
+.admin-btn:hover { background: rgba(255,255,255,0.16); border-color: var(--accent); color: #fff; }
+.admin-btn-add { background: var(--primary); border-color: var(--primary); }
+.admin-btn-add:hover { background: var(--primary-strong); }
+.admin-btn-save { background: var(--accent); border-color: var(--accent); color: #1a1a1a; }
+.admin-btn-save:hover { filter: brightness(1.05); color: #1a1a1a; }
+.admin-btn-restore { background: transparent; border-color: var(--danger); color: #fda4af; }
+.admin-btn-restore:hover { background: var(--danger); color: #fff; }
+
+/* Controles por tarjeta */
+.product-card.is-editing { border-color: var(--accent); }
+.admin-card-controls {
+  display: flex; gap: 8px; justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-bottom: 1px dashed var(--border-strong);
+}
+.admin-chip {
+  flex: 1;
+  font-size: 0.78rem; font-weight: 700;
+  padding: 6px 10px; border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  transition: transform var(--transition), background-color var(--transition);
+}
+.admin-chip:hover { transform: translateY(-1px); }
+.admin-chip-edit { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
+.admin-chip-edit:hover { background: var(--primary-strong); }
+.admin-chip-del { background: var(--danger); color: #fff; border-color: var(--danger); }
+.admin-chip-del:hover { filter: brightness(0.92); }
+
+/* ----------------------------- Editor de producto ----------------------------- */
+.product-editor { max-width: 720px; padding: 24px; }
+.product-editor-form { gap: 14px; }
+.editor-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+
+.form-field textarea {
+  padding: 10px 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); background: var(--surface);
+  resize: vertical; min-height: 70px; font-family: inherit;
+}
+.form-field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+/* Tabs de imagen */
+.img-mode-tabs { display: flex; gap: 8px; margin: 6px 0; }
+.img-mode-tabs .tab {
+  flex: 1; padding: 8px 10px; font-size: 0.82rem; font-weight: 600;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--surface); color: var(--text-muted);
+  transition: all var(--transition);
+}
+.img-mode-tabs .tab.active { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
+
+.upload-box {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px; background: var(--surface-2);
+}
+.upload-box input[type='file'] { width: 100%; font-size: 0.85rem; }
+.upload-hint { font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; }
+
+/* Vista previa de imagen */
+.img-preview {
+  margin-top: 10px;
+  width: 100%; max-width: 220px; aspect-ratio: 1;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--surface-2); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.img-preview img { width: 100%; height: 100%; object-fit: cover; }
+.img-preview-empty { font-size: 0.8rem; color: var(--text-muted); }
+
+/* ----------------------------- Ajustes de tienda ----------------------------- */
+.store-settings { max-width: 680px; padding: 24px; }
+.settings-section {
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 16px; margin: 0; display: flex; flex-direction: column; gap: 12px;
+  background: var(--surface-2);
+}
+.settings-section legend { font-weight: 700; font-size: 0.9rem; padding-inline: 6px; color: var(--primary); }
+
+.empty-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* Responsive admin */
+@media (max-width: 767px) {
+  .admin-bar { top: 0; margin-top: 0; }
+  .admin-bar-actions { width: 100%; }
+  .admin-bar-actions .admin-btn { flex: 1 1 auto; }
+}
+
+/* --- extra fixes for standalone --- */
+.admin-bar { display: none; }
+.app.admin-mode .admin-bar { display: block; }
+.admin-card-controls { display: none; }
+.app.admin-mode .admin-card-controls { display: flex; }
+.toast-container { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 2000; pointer-events: none; }
+.toast { background: #1a2e3f; color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 0.9rem; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,.2); pointer-events: auto; animation: toastIn .2s ease; max-width: 320px; }
+.toast.success { background: #0f766e; }
+.toast.error { background: #dc2626; }
+@keyframes toastIn { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.product-card .btn-block.added { background: #0f766e; border-color: #0f766e; }
+.modal-overlay.open { display: flex; }
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 1200; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+.modal { background: var(--surface); border-radius: 16px; width: 100%; max-width: 640px; margin: auto; box-shadow: 0 20px 60px rgba(0,0,0,.2); border: 1px solid var(--border); }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+.modal-header h3 { font-size: 1.1rem; color: var(--text); }
+.modal-close { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-size: 1.1rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.modal-close:hover { background: #fde8e8; color: #dc2626; border-color: #f8b4b4; }
+.modal-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; max-height: 70vh; overflow-y: auto; }
+.modal-footer { padding: 16px 22px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+.field-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+.img-preview { margin-top: 10px; width: 100%; max-width: 220px; aspect-ratio: 1; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.img-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.img-preview-empty { font-size: 0.8rem; color: var(--text-muted); padding: 10px; text-align: center; }
+.settings-section { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 0; display: flex; flex-direction: column; gap: 12px; background: var(--surface-2); }
+.settings-section legend { font-weight: 700; font-size: 0.9rem; padding: 0 6px; color: var(--primary); }
+.save-banner { display:none; margin: 0 auto; max-width: 1280px; padding: 0 24px; }
+.save-banner.show { display:block; }
+.save-banner-inner { margin-top:10px; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:10px 14px; border-radius:10px; font-size:0.88rem; font-weight:600; }
+@media (max-width: 767px){ .modal-body{ max-height: 62vh; } }
+/* cart compat */
+.cart-items { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; overflow-y: auto; flex: 1; }
+.cart-item-img { width: 72px; height: 72px; border-radius: 10px; overflow: hidden; background: var(--surface); flex-shrink: 0; border: 1px solid var(--border); }
+.cart-item-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cart-item-name { font-size: 0.88rem; font-weight: 700; line-height: 1.25; color: var(--text); }
+.cart-item-price { font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 6px; }
+.qty-control { display: inline-flex; align-items: center; gap: 8px; }
+.qty-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; cursor: pointer; }
+.qty-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.qty-num { min-width: 18px; text-align: center; font-weight: 700; font-size: 0.9rem; }
+.qty-remove { margin-left: 6px; background: none; border: none; color: #dc2626; font-size: 0.85rem; cursor: pointer; padding: 4px; }
+.drawer-footer { padding: 16px 20px; border-top: 1px solid var(--border); background: var(--surface); }
+.cart-total { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-size: 1rem; }
+.cart-total strong { font-size: 1.2rem; color: var(--primary); }
+#cartBody { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+.cart-drawer { display: flex; flex-direction: column; }
+.drawer-empty .empty-icon{font-size:2.6rem;}
+.drawer-empty{flex:1;}
+#cartBody .drawer-empty{min-height:220px;}
+.product-media .img-fallback{position:absolute;inset:0;}
+.product-media{position:relative;}
+.nav-mobile { display: none; }
+@media (max-width: 767px) { .nav-mobile { display: block; } }
+.empty-icon { font-size: 2.4rem; line-height: 1; }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#top" class="brand" aria-label="NovaStore inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="30" height="30"><rect width="64" height="64" rx="14" fill="var(--primary)"></rect><path d="M18 46 L18 18 L32 40 L32 18 L46 46" fill="none" stroke="var(--primary-contrast)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+          <span class="brand-name" id="brandName">NovaStore</span>
+        </a>
+        <div class="nav-search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" class="search-input" id="searchInput" placeholder="Buscar productos..." aria-label="Buscar productos por nombre">
+        </div>
+        <div class="nav-category">
+          <label for="categoryFilter" class="sr-only">Categoría</label>
+          <select id="categoryFilter" class="category-select" aria-label="Filtrar por categoría">
+<option value="Todos">Todos</option>
+<option value="Almacenamiento">Almacenamiento</option>
+<option value="PCs e Impresoras">PCs e Impresoras</option>
+<option value="Monitores">Monitores</option>
+<option value="Redes">Redes</option>
+<option value="Señalética / Varios">Señalética / Varios</option>
+          </select>
+        </div>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro" title="Modo oscuro">🌙</button>
+          <button type="button" class="icon-btn cart-btn" id="cartBtn" aria-label="Abrir carrito">
+            <span aria-hidden="true">🛒</span>
+            <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+          </button>
+          <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Menú" aria-expanded="false">☰</button>
+        </div>
+      </div>
+      <div class="nav-mobile" id="navMobile">
+        <div class="container nav-mobile-inner">
+          <div class="nav-search">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" class="search-input" id="searchInputMobile" placeholder="Buscar productos..." aria-label="Buscar productos por nombre">
+          </div>
+          <div class="nav-category">
+            <select class="category-select" id="categoryFilterMobile" aria-label="Filtrar por categoría">
+<option value="Todos">Todos</option>
+<option value="Almacenamiento">Almacenamiento</option>
+<option value="PCs e Impresoras">PCs e Impresoras</option>
+<option value="Monitores">Monitores</option>
+<option value="Redes">Redes</option>
+<option value="Señalética / Varios">Señalética / Varios</option>
+            </select>
+          </div>
+          <nav class="mobile-links">
+            <a href="#catalogo" class="mobile-nav-link">Catálogo</a>
+            <a href="#novedades" class="mobile-nav-link">Ofertas</a>
+            <a href="#contacto" class="mobile-nav-link">Contacto</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-bar" id="adminBar" role="region" aria-label="Barra de administrador">
+      <div class="admin-bar-inner">
+        <div class="admin-bar-title">
+          <span class="admin-dot" aria-hidden="true"></span>
+          <strong>Modo Administrador</strong>
+          <span class="admin-hint">Solo tú ves esto (?editar=1)</span>
+        </div>
+        <div class="admin-bar-actions">
+          <button type="button" class="btn btn-sm admin-btn admin-btn-add" id="btnAddProduct">➕ Nuevo Producto</button>
+          <button type="button" class="btn btn-sm admin-btn" id="btnEditSettings">⚙️ Editar Datos / WhatsApp</button>
+          <button type="button" class="btn btn-sm admin-btn admin-btn-save" id="btnSave">💾 Guardar Cambios</button>
+          <button type="button" class="btn btn-sm admin-btn" id="btnExport">⬇️ Exportar copia</button>
+          <button type="button" class="btn btn-sm admin-btn admin-btn-publish" id="btnDownloadHtml">📥 Descargar HTML actualizado</button>
+          <button type="button" class="btn btn-sm admin-btn admin-btn-restore" id="btnRestore">↩️ Restaurar Original</button>
+        </div>
+      </div>
+    </div>
+    <div class="save-banner" id="saveBanner"><div class="save-banner-inner" id="saveBannerText">✅ Cambios guardados.</div></div>
+
+    <main>
+      <section id="top" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow hero-eyebrow">🔥 Ofertas reales · Stock verificado</span>
+            <h1 class="hero-title">Tecnología de oficina y computación con <span class="accent">precios de oferta</span></h1>
+            <p class="hero-sub">NovaStore reúne equipos de cómputo, redes, monitores y accesorios listos para trabajar. Precios claros, garantía y atención directa por WhatsApp.</p>
+            <div class="hero-cta">
+              <a href="#catalogo" class="btn btn-primary btn-lg">🛍️ Ver catálogo</a>
+              <a href="#catalogo" class="btn btn-ghost btn-lg">Ver ofertas</a>
+            </div>
+            <ul class="hero-metrics">
+              <li class="metric">
+                <span class="metric-icon" aria-hidden="true">🚚</span>
+                <div><strong class="metric-title">Envío a coordinar</strong><span class="metric-text">Entrega segura a todo el Perú</span></div>
+              </li>
+              <li class="metric">
+                <span class="metric-icon" aria-hidden="true">🛡️</span>
+                <div><strong class="metric-title">Equipos probados</strong><span class="metric-text">Productos verificados y funcionales</span></div>
+              </li>
+              <li class="metric">
+                <span class="metric-icon" aria-hidden="true">💬</span>
+                <div><strong class="metric-title">Atención directa</strong><span class="metric-text">Cotiza y compra por WhatsApp</span></div>
+              </li>
+            </ul>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-card">
+              <div class="hero-card-img">
+                <img id="heroImg" src="" alt="">
+              </div>
+              <div class="hero-card-body">
+                <span class="product-cat">Producto destacado</span>
+                <strong id="heroName">Pack 3 Monitores</strong>
+                <span class="hero-price" id="heroPrice">S/ 290.00</span>
+                <span class="price-original" id="heroOrig">S/ 320.00</span>
+              </div>
+              <span class="hero-badge" id="heroBadge">Oferta</span>
+            </div>
+            <div class="hero-float hero-float-1">⭐ Equipos 100% probados</div>
+            <div class="hero-float hero-float-2">💬 Atención por WhatsApp</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalogo" class="catalog section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Catálogo completo</span>
+              <h2 class="section-title">Nuestros productos</h2>
+              <p class="section-sub" id="productCount">11 productos disponibles</p>
+            </div>
+          </div>
+          <div class="product-grid" id="productGrid">
+<article class="product-card" data-id="1">
+  <div class="admin-card-controls">
+    <button type="button" class="admin-chip admin-chip-edit" data-action="edit" data-id="1">✏️ Editar</button>
+    <button type="button" class="admin-chip admin-chip-del" data-action="delete" data-id="1">🗑️ Eliminar</button>
+  </div>
+  <div class="product-media">
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e8f1fb%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%231a56a0%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%231a56a0%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%92%BE%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%231a56a0%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ESSD%20Interno%20KODAK%20X120Pro%201T%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EAlmacenamiento%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%231a56a0%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%231a56a0%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E" alt="SSD Interno KODAK X120Pro 1TB (2.5&quot; SATA)" loading="lazy">
+    <div class="product-tags"><span class="badge-off">-44%</span></div>
+    <span class="sale-tag sale-tag-media">🏷️ Última unidad · Mitad de precio</span>
+  </div>
+  <div class="product-body">
+    <span class="product-cat">Almacenamiento</span>
+    <h3 class="product-name" title="SSD Interno KODAK X120Pro 1TB (2.5&quot; SATA)">SSD Interno KODAK X120Pro 1TB (2.5&quot; SATA)</h3>
+    <div class="stars size-md" aria-label="Calificación 4.8 de 5">
+      <span class="stars-icons"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></span>
+      <span class="rating-num">4.8</span>
+      <span class="rating-count">(128)</span>
+    </div>
+    <div class="price-row">
+      <span class="price-current">S/ 220.00</span>
+      <span class="price-original">S/ 390.00</span>
+    </div>
+    <p class="product-status">✓ Usado / 100% Operativo</p>
+    <p class="product-desc">Adiós a la lentitud: enciende tu PC o laptop en segundos y abre programas al toque. 1TB de espacio real para Windows, juegos, programas pesados y respaldos.</p>
+  </div>
+  <div class="product-footer">
+    <button type="button" class="btn btn-primary btn-sm btn-block" data-action="add-cart" data-id="1">🛒 Agregar al carrito</button>
+  </div>
+</article>
+<article class="product-card" data-id="2">
+  <div class="admin-card-controls">
+    <button type="button" class="admin-chip admin-chip-edit" data-action="edit" data-id="2">✏️ Editar</button>
+    <button type="button" class="admin-chip admin-chip-del" data-action="delete" data-id="2">🗑️ Eliminar</button>
+  </div>
+  <div class="product-media">
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23eef3f7%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%23334e68%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%23334e68%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A8%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23334e68%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EImpresora%20L%C3%A1ser%20Lexmark%20MS61%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EPCs%20e%20Impresoras%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%23334e68%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23334e68%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E" alt="Impresora Láser Lexmark MS610de (Dúplex + Táctil + Red)" loading="lazy">
+    <div class="product-tags"><span class="badge-off">-55%</span></div>
+    <span class="sale-tag sale-tag-media">🏷️ Alta Velocidad Empresarial</span>
+  </div>
+  <div class="product-body">
+    <span class="product-cat">PCs e Impresoras</span>
+    <h3 class="product-name" title="Impresora Láser Lexmark MS610de (Dúplex + Táctil + Red)">Impresora Láser Lexmark MS610de (Dúplex + Táctil + Red)</h3>
+    <div class="stars size-md" aria-label="Calificación 4.7 de 5">
+      <span class="stars-icons"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></span>
+      <span class="rating-num">4.7</span>
+      <span class="rating-count">(96)</span>
+    </div>
+    <div class="price-row">
+      <span class="price-current">S/ 380.00</span>
+      <span class="price-original">S/ 850.00</span>
+    </div>
+    <p class="product-status">✓ Operativa 100% · Probada</p>
+    <p class="product-desc">Velocidad brutal de hasta 50 páginas por minuto con bajo costo por hoja. Dúplex automático (ambas caras), pantalla táctil a color y teclado numérico.</p>
+  </div>
+  <div class="product-footer">
+    <button type="button" class="btn btn-primary btn-sm btn-block" data-action="add-cart" data-id="2">🛒 Agregar al carrito</button>
+  </div>
+</article>
+<article class="product-card" data-id="3">
+  <div class="admin-card-controls">
+    <button type="button" class="admin-chip admin-chip-edit" data-action="edit" data-id="3">✏️ Editar</button>
+    <button type="button" class="admin-chip admin-chip-del" data-action="delete" data-id="3">🗑️ Eliminar</button>
+  </div>
+  <div class="product-media">
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23eef3f7%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%23334e68%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%23334e68%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A8%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23334e68%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ECPU%20Lenovo%20ThinkCentre%20Slim%20%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EPCs%20e%20Impresoras%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%23334e68%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23334e68%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E" alt="CPU Lenovo ThinkCentre Slim (Solo Torre)" loading="lazy">
+    <div class="product-tags"><span class="badge-off">-46%</span></div>
+    <span class="sale-tag sale-tag-media">🏷️ Precio de Ocasión</span>
+  </div>
+  <div class="product-body">
+    <span class="product-cat">PCs e Impresoras</span>
+    <h3 class="product-name" title="CPU Lenovo ThinkCentre Slim (Solo Torre)">CPU Lenovo ThinkCentre Slim (Solo Torre)</h3>
+    <div class="stars size-md" aria-label="Calificación 4.6 de 5">
+      <span class="stars-icons"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></span>
+      <span class="rating-num">4.6</span>
+      <span class="rating-count">(74)</span>
+    </div>
+    <div class="price-row">
+      <span class="price-current">S/ 280.00</span>
+      <span class="price-original">S/ 520.00</span>
+    </div>
+    <p class="product-status">✓ Seminuevo / Con film protector</p>
+    <p class="product-desc">Rendimiento fluido y confiable de línea corporativa Lenovo para oficina, estudio o negocio. Diseño Slim ultradelgado que cabe en vertical u horizontal.</p>
+  </div>
+  <div class="product-footer">
+    <button type="button" class="btn btn-primary btn-sm btn-block" data-action="add-cart" data-id="3">🛒 Agregar al carrito</button>
+  </div>
+</article>
+<article class="product-card" data-id="4">
+  <div class="admin-card-controls">
+    <button type="button" class="admin-chip admin-chip-edit" data-action="edit" data-id="4">✏️ Editar</button>
+    <button type="button" class="admin-chip admin-chip-del" data-action="delete" data-id="4">🗑️ Eliminar</button>
+  </div>
+  <div class="product-media">
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EPack%203%20Monitores%20%28AOC%2020%26quot%3B%20%2B%20%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E" alt="Pack 3 Monitores (AOC 20&quot; + Lenovo + NEC)" loading="lazy">
+    <div class="product-tags"><span class="badge-off">-9%</span></div>
+    <span class="sale-tag sale-tag-media">🏷️ Combo Ahorro Oficina / Negocio</span>
+  </div>
+  <div class="product-body">
+    <span class="product-cat">Monitores</span>
+    <h3 class="product-name" title="Pack 3 Monitores (AOC 20&quot; + Lenovo + NEC)">Pack 3 Monitores (AOC 20&quot; + Lenovo + NEC)</h3>
+    <div class="stars size-md" aria-label="Calificación 4.9 de 5">
+      <span class="stars-icons"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></span>
+      <span class="rating-num">4.9</span>
+      <span class="rating-count">(153)</span>
+    </div>
+    <div class="price-row">
+      <span class="price-current">S/ 290.00</span>
+      <span class="price-original">S/ 320.00</span>
+    </div>
+    <p class="product-status">✓ Lote Completo · 100% Probados</p>
+    <p class="product-desc">Incluye Monitor AOC 20&quot; LED Widescreen + Monitor Lenovo ThinkVision + Monitor NEC LCD. Los 3 equipos están 100% operativos, sin líneas ni fallas de imagen.</p>
+  </div>
+  <div class="product-footer">
+    <button type="button" class="btn btn-primary btn-sm btn-block" data-action="add-cart" data-id="4">🛒 Agregar al carrito</button>
+  </div>
+</article>
+<article class="product-card" data-id="5">
+  <div class="admin-card-controls">
+    <button type="button" class="admin-chip admin-chip-edit" data-action="edit" data-id="5">✏️ Editar</button>
+    <button type="button" class="admin-chip admin-chip-del" data-action="delete" data-id="5">🗑️ Eliminar</button>
+  </div>
+  <div class="product-media">
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EMonitor%20AOC%20e2043Fk%2020%26quot%3B%20LED%20%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E" alt="Monitor AOC e2043Fk 20&quot; LED Widescreen" loading="lazy">
+    <div class="product-tags"><span class="badge-off">-46%</span></div>
+    <span class="sale-tag sale-tag-media">🏷️ Pantalla Amplia 20&quot;</span>
+  </div>
+  <div class="product-body">
+    <span class="product-cat">Monitores</span>
+    <h3 class="product-name" title="Monitor AOC e2043Fk 20&quot; LED Widescreen">Monitor AOC e2043Fk 20&quot; LED Widescreen</h3>
+    <div class="stars size-md" aria-label="Calificación 4.5 de 5">
+      <span class="stars-icons"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></span>
+      <span class="rating-num">4.5</span>
+      <span class="rating-count">(88)</span>
+    </div>
+    <div class="price-row">
+      <span class="price-current">S/ 130.00</span>
+      <span class="price-original">S/ 240.00</span>
+    </div>
+    <p class="product-status">✓ Usado / 100% Probado</p>
+    <p class="product-desc">Formato Widescreen de 20 pulgadas ideal para trabajar con varias ventanas o estudiar. Imagen nítida sin líneas ni píxeles muertos.</p>
+  </div>
+  <div class="product-footer">
+    <button type="button" class="btn btn-primary btn-sm btn-block" data-action="add-cart" data-id="5">🛒 Agregar al carrito</button>
+  </div>
+</article>
+<article class="product-card" data-id="6">
+  <div class="admin-card-controls">
+    <button type="button" class="admin-chip admin-chip-edit" data-action="edit" data-id="6">✏️ Editar</button>
+    <button type="button" class="admin-chip admin-chip-del" data-action="delete" data-id="6">🗑️ Eliminar</button>
+  </div>
+  <div class="product-media">
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EMonitor%20Lenovo%20ThinkVision%20E%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E" alt="Monitor Lenovo ThinkVision Empresarial" loading="lazy">
+    <div class="product-tags"><span class="badge-off">-48%</span></div>
+    <span class="sale-tag sale-tag-media">🏷️ Línea Corporativa</span>
+  </div>
+  <div class="product-body">
+    <span class="product-cat">Monitores</span>
+    <h3 class="product-name" title="Monitor Lenovo ThinkVision Empresarial">Monitor Lenovo ThinkVision Empresarial</h3>
+    <div class="stars size-md" aria-label="Calificación 4.6 de 5">
+      <span class="stars-icons"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></span>
+      <span class="rating-num">4.6</span>
+      <span class="rating-count">(61)</span>
+    </div>
+    <div class="price-row">
+      <span class="price-current">S/ 110.00</span>
+      <span class="price-original">S/ 210.00</span>
+    </div>
+    <p class="product-status">✓ Usado / 100% Probado</p>
+    <p class="product-desc">Imagen clara y cómoda diseñada para largas jornadas de oficina o home office. Construcción sólida Lenovo en negro mate de línea empresarial.</p>
+  </div>
+  <div class="product-footer">
+    <button type="button" class="btn btn-primary btn-sm btn-block" data-action="add-cart" data-id="6">🛒 Agregar al carrito</button>
+  </div>
+</article>
+<article class="product-card" data-id="7">
+  <div class="admin-card-controls">
+    <button type="button" class="admin-chip admin-chip-edit" data-action="edit" data-id="7">✏️ Editar</button>
+    <button type="button" class="admin-chip admin-chip-del" data-action="delete" data-id="7">🗑️ Eliminar</button>
+  </div>
+  <div class="product-media">
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EMonitor%20NEC%20MultiSync%20LCD%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E" alt="Monitor NEC MultiSync LCD" loading="lazy">
+    <div class="product-tags"><span class="badge-off">-50%</span></div>
+    <span class="sale-tag sale-tag-media">🏷️ Ideal Caja / Cámaras</span>
+  </div>
+  <div class="product-body">
+    <span class="product-cat">Monitores</span>
+    <h3 class="product-name" title="Monitor NEC MultiSync LCD">Monitor NEC MultiSync LCD</h3>
+    <div class="stars size-md" aria-label="Calificación 4.4 de 5">
+      <span class="stars-icons"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span></span>
+      <span class="rating-num">4.4</span>
+      <span class="rating-count">(53)</span>
+    </div>
+    <div class="price-row">
+      <span class="price-current">S/ 80.00</span>
+      <span class="price-original">S/ 160.00</span>
+    </div>
+    <p class="product-status">✓ Conservado con film</p>
+    <p class="product-desc">Formato cuadrado práctico ideal para sistemas de facturación, tiendas o DVR. Equipo durable de línea empresarial funcionando al 100%.</p>
+  </div>
+  <div class="product-footer">
+    <button type="button" class="btn btn-primary btn-sm btn-block" data-action="add-cart" data-id="7">🛒 Agregar al carrito</button>
+  </div>
+</article>
+<article class="product-card" data-id="8">
+  <div class="admin-card-controls">
+    <button type="button" class="admin-chip admin-chip-edit" data-action="edit" data-id="8">✏️ Editar</button>
+    <button type="button" class="admin-chip admin-chip-del" data-action="delete" data-id="8">🗑️ Eliminar</button>
+  </div>
+  <div class="product-media">
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EMonitor%20Olidata%20LCD%20Compacto%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E" alt="Monitor Olidata LCD Compacto" loading="lazy">
+    <div class="product-tags"><span class="badge-off">-47%</span></div>
+    <span class="sale-tag sale-tag-media">🏷️ Precio Remate</span>
+  </div>
+  <div class="product-body">
+    <span class="product-cat">Monitores</span>
+    <h3 class="product-name" title="Monitor Olidata LCD Compacto">Monitor Olidata LCD Compacto</h3>
+    <div class="stars size-md" aria-label="Calificación 4.3 de 5">
+      <span class="stars-icons"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span></span>
+      <span class="rating-num">4.3</span>
+      <span class="rating-count">(47)</span>
+    </div>
+    <div class="price-row">
+      <span class="price-current">S/ 80.00</span>
+      <span class="price-original">S/ 150.00</span>
+    </div>
+    <p class="product-status">✓ Usado / Operativo</p>
+    <p class="product-desc">Monitor LCD compacto, ideal para segunda pantalla, cabinas o sistemas de punto de venta. Funcionando al 100%.</p>
+  </div>
+  <div class="product-footer">
+    <button type="button" class="btn btn-primary btn-sm btn-block" data-action="add-cart" data-id="8">🛒 Agregar al carrito</button>
+  </div>
+</article>
+<article class="product-card" data-id="9">
+  <div class="admin-card-controls">
+    <button type="button" class="admin-chip admin-chip-edit" data-action="edit" data-id="9">✏️ Editar</button>
+    <button type="button" class="admin-chip admin-chip-del" data-action="delete" data-id="9">🗑️ Eliminar</button>
+  </div>
+  <div class="product-media">
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f3f0ff%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8C%90%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%237c3aed%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ESwitch%203Com%20Baseline%20/%20Super%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3ERedes%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%237c3aed%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E" alt="Switch 3Com Baseline / SuperStack 3 (48 Puertos Rackeable)" loading="lazy">
+    <div class="product-tags"><span class="badge-off">-64%</span></div>
+    <span class="sale-tag sale-tag-media">🏷️ 2 Unidades Disponibles</span>
+  </div>
+  <div class="product-body">
+    <span class="product-cat">Redes</span>
+    <h3 class="product-name" title="Switch 3Com Baseline / SuperStack 3 (48 Puertos Rackeable)">Switch 3Com Baseline / SuperStack 3 (48 Puertos Rackeable)</h3>
+    <div class="stars size-md" aria-label="Calificación 4.7 de 5">
+      <span class="stars-icons"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></span>
+      <span class="rating-num">4.7</span>
+      <span class="rating-count">(112)</span>
+    </div>
+    <div class="price-row">
+      <span class="price-current">S/ 160.00</span>
+      <span class="price-original">S/ 450.00</span>
+    </div>
+    <p class="product-status">✓ Operativo / Probado</p>
+    <p class="product-desc">48 puertos RJ45 + puertos de expansión para oficinas, institutos o redes grandes. Chasis metálico corporativo de rack 1U hecho para trabajar 24/7.</p>
+  </div>
+  <div class="product-footer">
+    <button type="button" class="btn btn-primary btn-sm btn-block" data-action="add-cart" data-id="9">🛒 Agregar al carrito</button>
+  </div>
+</article>
+<article class="product-card" data-id="10">
+  <div class="admin-card-controls">
+    <button type="button" class="admin-chip admin-chip-edit" data-action="edit" data-id="10">✏️ Editar</button>
+    <button type="button" class="admin-chip admin-chip-del" data-action="delete" data-id="10">🗑️ Eliminar</button>
+  </div>
+  <div class="product-media">
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f3f0ff%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8C%90%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%237c3aed%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ESwitch%20TP-Link%2016%20Puertos%20Ra%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3ERedes%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%237c3aed%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E" alt="Switch TP-Link 16 Puertos Rackeable Metálico" loading="lazy">
+    <div class="product-tags"><span class="badge-off">-46%</span></div>
+    <span class="sale-tag sale-tag-media">🏷️ Incluye Orejas de Rack</span>
+  </div>
+  <div class="product-body">
+    <span class="product-cat">Redes</span>
+    <h3 class="product-name" title="Switch TP-Link 16 Puertos Rackeable Metálico">Switch TP-Link 16 Puertos Rackeable Metálico</h3>
+    <div class="stars size-md" aria-label="Calificación 4.8 de 5">
+      <span class="stars-icons"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></span>
+      <span class="rating-num">4.8</span>
+      <span class="rating-count">(134)</span>
+    </div>
+    <div class="price-row">
+      <span class="price-current">S/ 130.00</span>
+      <span class="price-original">S/ 240.00</span>
+    </div>
+    <p class="product-status">✓ Conservado con film</p>
+    <p class="product-desc">16 puertos RJ45 listos para expandir tu red cableada de PCs o cámaras IP sin configurar. Chasis metálico negro con soportes laterales incluidos.</p>
+  </div>
+  <div class="product-footer">
+    <button type="button" class="btn btn-primary btn-sm btn-block" data-action="add-cart" data-id="10">🛒 Agregar al carrito</button>
+  </div>
+</article>
+<article class="product-card" data-id="11">
+  <div class="admin-card-controls">
+    <button type="button" class="admin-chip admin-chip-edit" data-action="edit" data-id="11">✏️ Editar</button>
+    <button type="button" class="admin-chip admin-chip-del" data-action="delete" data-id="11">🗑️ Eliminar</button>
+  </div>
+  <div class="product-media">
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fffbeb%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%23b45309%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%23b45309%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%AA%A7%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23b45309%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ELetrero%20Se%C3%B1al%C3%A9tica%20BOTIQU%C3%8DN%20%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3ESe%C3%B1al%C3%A9tica%20/%20Varios%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%23b45309%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23b45309%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E" alt="Letrero Señalética BOTIQUÍN 24 x 34 cm" loading="lazy">
+    <div class="product-tags"><span class="badge-off">-52%</span></div>
+    <span class="sale-tag sale-tag-media">🏷️ Reglamentario Defensa Civil</span>
+  </div>
+  <div class="product-body">
+    <span class="product-cat">Señalética / Varios</span>
+    <h3 class="product-name" title="Letrero Señalética BOTIQUÍN 24 x 34 cm">Letrero Señalética BOTIQUÍN 24 x 34 cm</h3>
+    <div class="stars size-md" aria-label="Calificación 4.9 de 5">
+      <span class="stars-icons"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></span>
+      <span class="rating-num">4.9</span>
+      <span class="rating-count">(76)</span>
+    </div>
+    <div class="price-row">
+      <span class="price-current">S/ 12.00</span>
+      <span class="price-original">S/ 25.00</span>
+    </div>
+    <p class="product-status">✓ Nuevo / Listo para instalar</p>
+    <p class="product-desc">Medida reglamentaria (24 x 34 cm) para inspecciones de Defensa Civil y seguridad. Fondo claro con cruz roja y texto de Primeros Auxilios.</p>
+  </div>
+  <div class="product-footer">
+    <button type="button" class="btn btn-primary btn-sm btn-block" data-action="add-cart" data-id="11">🛒 Agregar al carrito</button>
+  </div>
+</article>
+          </div>
+          <div class="empty-state" id="emptyState" style="display:none;">
+            <p>No se encontraron productos.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-ghost" id="btnClearFilters">Limpiar filtros</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contacto" class="footer">
+      <div class="container">
+        <div class="footer-newsletter">
+          <div class="newsletter-copy">
+            <h3>¿Buscas algo específico?</h3>
+            <p>Escríbenos por WhatsApp y te ayudamos a encontrar el equipo que necesitas.</p>
+          </div>
+          <div class="newsletter-form">
+            <a id="footerWhatsApp" class="btn btn-primary" href="#" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a>
+          </div>
+        </div>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#top" class="brand">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="30" height="30"><rect width="64" height="64" rx="14" fill="var(--primary)"></rect><path d="M18 46 L18 18 L32 40 L32 18 L46 46" fill="none" stroke="var(--primary-contrast)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </span>
+              <span class="brand-name" id="footerBrand">NovaStore</span>
+            </a>
+            <p class="footer-desc">Equipos de cómputo, redes, monitores y accesorios con precios de oferta. Atención directa y envío a coordinar.</p>
+          </div>
+          <nav class="footer-col" aria-label="Enlaces rápidos">
+            <h4>Enlaces rápidos</h4>
+            <ul>
+              <li><a href="#catalogo">Catálogo</a></li>
+              <li><a href="#catalogo">Ofertas</a></li>
+              <li><a href="#contacto">Contacto</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Categorías">
+            <h4>Categorías</h4>
+            <ul id="footerCats"></ul>
+          </nav>
+          <div class="footer-col" id="novedades">
+            <h4>Contacto</h4>
+            <ul class="contact-list">
+              <li>📍 <span id="storeLocation">Lima, Perú</span></li>
+              <li>📞 <a id="storePhoneLink" href="tel:+51999999999"><span id="storePhone">+51 999 999 999</span></a></li>
+              <li>💬 <a id="storeWhatsAppLink" href="#" target="_blank" rel="noopener">WhatsApp directo</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> <span id="footerBrand2">NovaStore</span>. Todos los derechos reservados.</span>
+          <span>Precios en soles (S/)</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+    <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Carrito de compras" aria-hidden="true">
+      <div class="drawer-header">
+        <h3>🛒 Tu carrito <span id="cartCountTitle"></span></h3>
+        <button type="button" class="modal-close" id="closeCart" aria-label="Cerrar carrito">✕</button>
+      </div>
+      <div id="cartBody"></div>
+      <div class="drawer-footer" id="cartFooter" style="display:none;">
+        <div class="cart-total"><span>Total</span><strong id="cartTotal">S/ 0.00</strong></div>
+        <button type="button" class="btn btn-primary btn-block" id="btnCheckout">💬 Pedir por WhatsApp</button>
+        <button type="button" class="btn btn-ghost btn-block" id="btnClearCart">Vaciar carrito</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal producto (admin) -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Producto</h3>
+        <button type="button" class="modal-close" data-close="productModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="pId">
+        <div class="form-field">
+          <label for="pName">Nombre del producto *</label>
+          <input type="text" id="pName" placeholder="Ej: Monitor 24 pulgadas">
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="pCategory">Categoría</label>
+            <input type="text" id="pCategory" list="catList" placeholder="Ej: Monitores">
+            <datalist id="catList"></datalist>
+          </div>
+          <div class="form-field">
+            <label for="pStatus">Estado / disponibilidad</label>
+            <input type="text" id="pStatus" placeholder="Ej: ✓ Usado / 100% Operativo">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="pPrice">Precio (S/) *</label>
+            <input type="number" id="pPrice" min="0" step="0.01" placeholder="0.00">
+          </div>
+          <div class="form-field">
+            <label for="pOriginal">Precio anterior (S/)</label>
+            <input type="number" id="pOriginal" min="0" step="0.01" placeholder="0.00">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="pDiscount">Etiqueta descuento</label>
+            <input type="text" id="pDiscount" placeholder="Ej: -20%">
+          </div>
+          <div class="form-field">
+            <label for="pTag">Etiqueta / promo</label>
+            <input type="text" id="pTag" placeholder="Ej: 🏷️ Oferta">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="pDesc">Descripción</label>
+          <textarea id="pDesc" rows="3" placeholder="Describe el producto..."></textarea>
+        </div>
+        <div class="form-field">
+          <label>Foto del producto</label>
+          <div class="img-mode-tabs">
+            <button type="button" class="tab active" id="tabUpload">Subir foto</button>
+            <button type="button" class="tab" id="tabUrl">Usar URL</button>
+          </div>
+          <div id="uploadPane" class="upload-box">
+            <input type="file" id="pImageFile" accept="image/*">
+            <p class="upload-hint">Puedes subir una foto desde tu celular o PC. Se guardará en este navegador.</p>
+          </div>
+          <div id="urlPane" style="display:none;">
+            <input type="url" id="pImageUrl" placeholder="https://...">
+          </div>
+          <div class="img-preview" id="pImagePreview"><span class="img-preview-empty">Sin imagen</span></div>
+          <p class="field-hint">Consejo: usa fotos livianas (menos de 1.5 MB) para que se guarden sin problemas.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close="productModal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btnSaveProduct">Guardar producto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal ajustes -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal store-settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h3 id="settingsTitle">Ajustes de la tienda</h3>
+        <button type="button" class="modal-close" data-close="settingsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <fieldset class="settings-section">
+          <legend>Datos generales</legend>
+          <div class="form-field">
+            <label for="sName">Nombre de la tienda</label>
+            <input type="text" id="sName">
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="sPhone">Teléfono (visible)</label>
+              <input type="text" id="sPhone" placeholder="+51 999 999 999">
+            </div>
+            <div class="form-field">
+              <label for="sWhatsapp">WhatsApp (solo números, con código país)</label>
+              <input type="text" id="sWhatsapp" placeholder="51929578784">
+              <p class="field-hint">Ejemplo Perú: 51 + tu número (sin +, sin espacios).</p>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="sLocation">Ubicación</label>
+            <input type="text" id="sLocation" placeholder="Lima, Perú">
+          </div>
+        </fieldset>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close="settingsModal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btnSaveSettings">Guardar ajustes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div style="padding:16px;margin:16px;border:1px solid #f8b4b4;background:#fde8e8;color:#9b1c1c;border-radius:10px;font-family:Arial,sans-serif;">
+      Esta página necesita JavaScript activado para mostrar el catálogo y el carrito.
+    </div>
+  </noscript>
+  <script>
+  (function(){
+    'use strict';
+
+    var DEFAULT_PRODUCTS = [{"id": 1, "name": "SSD Interno KODAK X120Pro 1TB (2.5\" SATA)", "category": "Almacenamiento", "price": 220, "originalPrice": 390, "discount": "-44%", "saleTag": "🏷️ Última unidad · Mitad de precio", "status": "✓ Usado / 100% Operativo", "description": "Adiós a la lentitud: enciende tu PC o laptop en segundos y abre programas al toque. 1TB de espacio real para Windows, juegos, programas pesados y respaldos.", "rating": 4.8, "reviews": 128, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e8f1fb%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%231a56a0%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%231a56a0%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%92%BE%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%231a56a0%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ESSD%20Interno%20KODAK%20X120Pro%201T%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EAlmacenamiento%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%231a56a0%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%231a56a0%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 2, "name": "Impresora Láser Lexmark MS610de (Dúplex + Táctil + Red)", "category": "PCs e Impresoras", "price": 380, "originalPrice": 850, "discount": "-55%", "saleTag": "🏷️ Alta Velocidad Empresarial", "status": "✓ Operativa 100% · Probada", "description": "Velocidad brutal de hasta 50 páginas por minuto con bajo costo por hoja. Dúplex automático (ambas caras), pantalla táctil a color y teclado numérico.", "rating": 4.7, "reviews": 96, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23eef3f7%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%23334e68%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%23334e68%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A8%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23334e68%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EImpresora%20L%C3%A1ser%20Lexmark%20MS61%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EPCs%20e%20Impresoras%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%23334e68%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23334e68%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 3, "name": "CPU Lenovo ThinkCentre Slim (Solo Torre)", "category": "PCs e Impresoras", "price": 280, "originalPrice": 520, "discount": "-46%", "saleTag": "🏷️ Precio de Ocasión", "status": "✓ Seminuevo / Con film protector", "description": "Rendimiento fluido y confiable de línea corporativa Lenovo para oficina, estudio o negocio. Diseño Slim ultradelgado que cabe en vertical u horizontal.", "rating": 4.6, "reviews": 74, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23eef3f7%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%23334e68%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%23334e68%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A8%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23334e68%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ECPU%20Lenovo%20ThinkCentre%20Slim%20%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EPCs%20e%20Impresoras%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%23334e68%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23334e68%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 4, "name": "Pack 3 Monitores (AOC 20\" + Lenovo + NEC)", "category": "Monitores", "price": 290, "originalPrice": 320, "discount": "-9%", "saleTag": "🏷️ Combo Ahorro Oficina / Negocio", "status": "✓ Lote Completo · 100% Probados", "description": "Incluye Monitor AOC 20\" LED Widescreen + Monitor Lenovo ThinkVision + Monitor NEC LCD. Los 3 equipos están 100% operativos, sin líneas ni fallas de imagen.", "rating": 4.9, "reviews": 153, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EPack%203%20Monitores%20%28AOC%2020%26quot%3B%20%2B%20%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 5, "name": "Monitor AOC e2043Fk 20\" LED Widescreen", "category": "Monitores", "price": 130, "originalPrice": 240, "discount": "-46%", "saleTag": "🏷️ Pantalla Amplia 20\"", "status": "✓ Usado / 100% Probado", "description": "Formato Widescreen de 20 pulgadas ideal para trabajar con varias ventanas o estudiar. Imagen nítida sin líneas ni píxeles muertos.", "rating": 4.5, "reviews": 88, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EMonitor%20AOC%20e2043Fk%2020%26quot%3B%20LED%20%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 6, "name": "Monitor Lenovo ThinkVision Empresarial", "category": "Monitores", "price": 110, "originalPrice": 210, "discount": "-48%", "saleTag": "🏷️ Línea Corporativa", "status": "✓ Usado / 100% Probado", "description": "Imagen clara y cómoda diseñada para largas jornadas de oficina o home office. Construcción sólida Lenovo en negro mate de línea empresarial.", "rating": 4.6, "reviews": 61, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EMonitor%20Lenovo%20ThinkVision%20E%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 7, "name": "Monitor NEC MultiSync LCD", "category": "Monitores", "price": 80, "originalPrice": 160, "discount": "-50%", "saleTag": "🏷️ Ideal Caja / Cámaras", "status": "✓ Conservado con film", "description": "Formato cuadrado práctico ideal para sistemas de facturación, tiendas o DVR. Equipo durable de línea empresarial funcionando al 100%.", "rating": 4.4, "reviews": 53, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EMonitor%20NEC%20MultiSync%20LCD%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 8, "name": "Monitor Olidata LCD Compacto", "category": "Monitores", "price": 80, "originalPrice": 150, "discount": "-47%", "saleTag": "🏷️ Precio Remate", "status": "✓ Usado / Operativo", "description": "Monitor LCD compacto, ideal para segunda pantalla, cabinas o sistemas de punto de venta. Funcionando al 100%.", "rating": 4.3, "reviews": 47, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ecfdf5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%230f766e%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%230f766e%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EMonitor%20Olidata%20LCD%20Compacto%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3EMonitores%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%230f766e%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230f766e%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 9, "name": "Switch 3Com Baseline / SuperStack 3 (48 Puertos Rackeable)", "category": "Redes", "price": 160, "originalPrice": 450, "discount": "-64%", "saleTag": "🏷️ 2 Unidades Disponibles", "status": "✓ Operativo / Probado", "description": "48 puertos RJ45 + puertos de expansión para oficinas, institutos o redes grandes. Chasis metálico corporativo de rack 1U hecho para trabajar 24/7.", "rating": 4.7, "reviews": 112, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f3f0ff%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8C%90%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%237c3aed%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ESwitch%203Com%20Baseline%20/%20Super%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3ERedes%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%237c3aed%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 10, "name": "Switch TP-Link 16 Puertos Rackeable Metálico", "category": "Redes", "price": 130, "originalPrice": 240, "discount": "-46%", "saleTag": "🏷️ Incluye Orejas de Rack", "status": "✓ Conservado con film", "description": "16 puertos RJ45 listos para expandir tu red cableada de PCs o cámaras IP sin configurar. Chasis metálico negro con soportes laterales incluidos.", "rating": 4.8, "reviews": 134, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f3f0ff%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8C%90%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%237c3aed%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ESwitch%20TP-Link%2016%20Puertos%20Ra%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3ERedes%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%237c3aed%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}, {"id": 11, "name": "Letrero Señalética BOTIQUÍN 24 x 34 cm", "category": "Señalética / Varios", "price": 12, "originalPrice": 25, "discount": "-52%", "saleTag": "🏷️ Reglamentario Defensa Civil", "status": "✓ Nuevo / Listo para instalar", "description": "Medida reglamentaria (24 x 34 cm) para inspecciones de Defensa Civil y seguridad. Fondo claro con cruz roja y texto de Primeros Auxilios.", "rating": 4.9, "reviews": 76, "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fffbeb%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%22110%22%20fill%3D%22%23b45309%22%20opacity%3D%220.08%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22250%22%20r%3D%2280%22%20fill%3D%22%23b45309%22%20opacity%3D%220.10%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20font-size%3D%22110%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%AA%A7%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22420%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23b45309%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3ELetrero%20Se%C3%B1al%C3%A9tica%20BOTIQU%C3%8DN%20%E2%80%A6%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22455%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23627d98%22%20text-anchor%3D%22middle%22%3ESe%C3%B1al%C3%A9tica%20/%20Varios%3C/text%3E%0A%20%20%3Crect%20x%3D%22210%22%20y%3D%22500%22%20width%3D%22180%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%23b45309%22%20opacity%3D%220.1%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22524%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23b45309%22%20text-anchor%3D%22middle%22%20font-weight%3D%22600%22%3ENovaStore%3C/text%3E%0A%3C/svg%3E"}];
+    var DEFAULT_SETTINGS = {
+      name: 'NovaStore',
+      phone: '+51 929 578 784',
+      whatsapp: '51929578784',
+      location: 'Lima, Perú'
+    };
+
+    var STORAGE_KEY = 'novastore_catalog_v1';
+    var SETTINGS_KEY = 'novastore_settings_v1';
+    var THEME_KEY = 'novastore_theme';
+
+    function loadState() {
+      var products = null, settings = null;
+      try {
+        var p = localStorage.getItem(STORAGE_KEY);
+        if (p) products = JSON.parse(p);
+      } catch(e) { products = null; }
+      try {
+        var s = localStorage.getItem(SETTINGS_KEY);
+        if (s) settings = JSON.parse(s);
+      } catch(e) { settings = null; }
+      if (!Array.isArray(products) || !products.length) products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      settings = Object.assign({}, DEFAULT_SETTINGS, settings || {});
+      return { products: products, settings: settings };
+    }
+
+    var state = loadState();
+    var cart = [];
+    var editingImageData = '';
+
+    function isAdmin() {
+      try { return new URLSearchParams(window.location.search).get('editar') === '1'; }
+      catch(e) { return window.location.search.indexOf('editar=1') !== -1; }
+    }
+
+    function saveToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.products));
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+    }
+
+    function fmtPrice(n) {
+      var num = Number(n) || 0;
+      return 'S/ ' + num.toFixed(2);
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function uid() { return Date.now() + Math.floor(Math.random()*1000); }
+
+    function toast(msg, type) {
+      var c = document.getElementById('toastContainer');
+      var t = document.createElement('div');
+      t.className = 'toast ' + (type||'');
+      t.textContent = msg;
+      c.appendChild(t);
+      setTimeout(function(){ t.remove(); }, 2800);
+    }
+
+    function showSaveBanner(msg) {
+      var b = document.getElementById('saveBanner');
+      var t = document.getElementById('saveBannerText');
+      t.textContent = msg;
+      b.classList.add('show');
+      setTimeout(function(){ b.classList.remove('show'); }, 3500);
+    }
+
+    function computeDiscount(price, original) {
+      price = Number(price); original = Number(original);
+      if (original > price && original > 0) {
+        var pct = Math.round((1 - price/original) * 100);
+        return '-' + pct + '%';
+      }
+      return '';
+    }
+
+    function normalizeProduct(p) {
+      p.price = Number(p.price) || 0;
+      p.originalPrice = Number(p.originalPrice) || 0;
+      p.rating = Number(p.rating) || 5;
+      p.reviews = Number(p.reviews) || 0;
+      if (!p.discount) p.discount = computeDiscount(p.price, p.originalPrice);
+      if (!p.id) p.id = uid();
+      return p;
+    }
+
+    function getCategories() {
+      var seen = {};
+      var cats = [];
+      state.products.forEach(function(p){
+        var c = (p.category||'').trim();
+        if (c && !seen[c]) { seen[c]=1; cats.push(c); }
+      });
+      return cats;
+    }
+
+    function renderCategoryOptions() {
+      var cats = getCategories();
+      var opts = '<option value="Todos">Todos</option>' + cats.map(function(c){
+        return '<option value="'+escapeHtml(c)+'">'+escapeHtml(c)+'</option>';
+      }).join('');
+      var sel1 = document.getElementById('categoryFilter');
+      var sel2 = document.getElementById('categoryFilterMobile');
+      var v1 = sel1.value || 'Todos';
+      var v2 = sel2.value || 'Todos';
+      sel1.innerHTML = opts;
+      sel2.innerHTML = opts;
+      sel1.value = cats.indexOf(v1) >= 0 || v1==='Todos' ? v1 : 'Todos';
+      sel2.value = cats.indexOf(v2) >= 0 || v2==='Todos' ? v2 : 'Todos';
+
+      var dl = document.getElementById('catList');
+      dl.innerHTML = cats.map(function(c){ return '<option value="'+escapeHtml(c)+'">'; }).join('');
+
+      var footerCats = document.getElementById('footerCats');
+      footerCats.innerHTML = cats.map(function(c){
+        return '<li><a href="#catalogo" data-cat="'+escapeHtml(c)+'">'+escapeHtml(c)+'</a></li>';
+      }).join('');
+      footerCats.querySelectorAll('a[data-cat]').forEach(function(a){
+        a.addEventListener('click', function(){
+          var c = a.getAttribute('data-cat');
+          sel1.value = c; sel2.value = c; renderProducts();
+        });
+      });
+    }
+
+    function starsHtml(rating) {
+      var full = Math.floor(Number(rating)||0);
+      var out = '';
+      for (var i=0;i<5;i++) out += '<span class="star '+(i<full?'filled':'')+'" aria-hidden="true">★</span>';
+      return out;
+    }
+
+    function productCardHtml(p) {
+      var admin = isAdmin();
+      var img = p.image || '';
+      var safeImg = img ? escapeHtml(img) : '';
+      var imgTag = safeImg
+        ? '<img src="'+safeImg+'" alt="'+escapeHtml(p.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'
+          + '<div class="img-fallback" style="display:none;align-items:center;justify-content:center;width:100%;height:100%;font-size:3rem;color:#94a3b8;">📦</div>'
+        : '<div class="img-fallback" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:3rem;color:#94a3b8;">📦</div>';
+      var discount = p.discount ? '<span class="badge-off">'+escapeHtml(p.discount)+'</span>' : '';
+      var tag = p.saleTag ? '<span class="sale-tag sale-tag-media">'+escapeHtml(p.saleTag)+'</span>' : '';
+      var orig = (Number(p.originalPrice) > Number(p.price)) ? '<span class="price-original">'+fmtPrice(p.originalPrice)+'</span>' : '';
+      var status = p.status ? '<p class="product-status">'+escapeHtml(p.status)+'</p>' : '';
+      return '<article class="product-card'+(admin?' is-editing':'')+'" data-id="'+p.id+'">'
+        + '<div class="admin-card-controls">'
+        +   '<button type="button" class="admin-chip admin-chip-edit" data-action="edit" data-id="'+p.id+'">✏️ Editar</button>'
+        +   '<button type="button" class="admin-chip admin-chip-del" data-action="delete" data-id="'+p.id+'">🗑️ Eliminar</button>'
+        + '</div>'
+        + '<div class="product-media">'+imgTag
+        +   '<div class="product-tags">'+discount+'</div>'+tag
+        + '</div>'
+        + '<div class="product-body">'
+        +   '<span class="product-cat">'+escapeHtml(p.category||'')+'</span>'
+        +   '<h3 class="product-name" title="'+escapeHtml(p.name)+'">'+escapeHtml(p.name)+'</h3>'
+        +   '<div class="stars size-md" aria-label="Calificación '+escapeHtml(p.rating)+' de 5">'
+        +     '<span class="stars-icons">'+starsHtml(p.rating)+'</span>'
+        +     '<span class="rating-num">'+escapeHtml(p.rating)+'</span>'
+        +     '<span class="rating-count">('+(Number(p.reviews)||0)+')</span>'
+        +   '</div>'
+        +   '<div class="price-row"><span class="price-current">'+fmtPrice(p.price)+'</span>'+orig+'</div>'
+        +   status
+        +   '<p class="product-desc">'+escapeHtml(p.description||'')+'</p>'
+        + '</div>'
+        + '<div class="product-footer">'
+        +   (admin
+            ? '<button type="button" class="btn btn-primary btn-sm btn-block" data-action="edit" data-id="'+p.id+'">✏️ Editar producto</button>'
+            : '<button type="button" class="btn btn-primary btn-sm btn-block" data-action="add-cart" data-id="'+p.id+'">🛒 Agregar al carrito</button>')
+        + '</div>'
+        + '</article>';
+    }
+
+    function renderProducts() {
+      var q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      var cat = document.getElementById('categoryFilter').value || 'Todos';
+      var list = state.products.filter(function(p){
+        var matchQ = !q || (p.name||'').toLowerCase().indexOf(q) >= 0 || (p.description||'').toLowerCase().indexOf(q) >= 0 || (p.category||'').toLowerCase().indexOf(q) >= 0;
+        var matchC = (cat === 'Todos') || p.category === cat;
+        return matchQ && matchC;
+      });
+      var grid = document.getElementById('productGrid');
+      grid.innerHTML = list.map(productCardHtml).join('');
+      document.getElementById('emptyState').style.display = list.length ? 'none' : 'block';
+      var total = state.products.length;
+      var label = list.length === total
+        ? total + ' producto' + (total===1?'':'s') + ' disponible' + (total===1?'':'s')
+        : list.length + ' de ' + total + ' productos';
+      document.getElementById('productCount').textContent = label;
+      bindProductActions();
+    }
+
+    function bindProductActions() {
+      document.querySelectorAll('[data-action="add-cart"]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var id = Number(btn.getAttribute('data-id'));
+          addToCart(id);
+          btn.classList.add('added');
+          btn.textContent = '✓ Agregado';
+          setTimeout(function(){ btn.classList.remove('added'); btn.textContent = '🛒 Agregar al carrito'; }, 900);
+        });
+      });
+      document.querySelectorAll('[data-action="edit"]').forEach(function(btn){
+        btn.addEventListener('click', function(){ openProductModal(Number(btn.getAttribute('data-id'))); });
+      });
+      document.querySelectorAll('[data-action="delete"]').forEach(function(btn){
+        btn.addEventListener('click', function(){ deleteProduct(Number(btn.getAttribute('data-id'))); });
+      });
+    }
+
+    function findProduct(id) { return state.products.find(function(p){ return Number(p.id) === Number(id); }); }
+
+    function addToCart(id) {
+      var p = findProduct(id);
+      if (!p) return;
+      var item = cart.find(function(x){ return Number(x.id) === Number(id); });
+      if (item) item.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: Number(p.price)||0, image: p.image, qty: 1 });
+      renderCart();
+      toast('Producto agregado al carrito', 'success');
+    }
+
+    function renderCart() {
+      var body = document.getElementById('cartBody');
+      var footer = document.getElementById('cartFooter');
+      var badge = document.getElementById('cartBadge');
+      var count = cart.reduce(function(s,i){ return s + i.qty; }, 0);
+      var total = cart.reduce(function(s,i){ return s + i.qty * i.price; }, 0);
+      badge.textContent = count;
+      badge.style.display = count > 0 ? 'inline-flex' : 'none';
+      document.getElementById('cartCountTitle').textContent = count ? '('+count+')' : '';
+      document.getElementById('cartBtn').setAttribute('aria-label', 'Abrir carrito ('+count+' artículos)');
+      if (!cart.length) {
+        body.innerHTML = '<div class="drawer-empty"><div class="empty-icon" aria-hidden="true">🛒</div><p>Tu carrito está vacío</p><span>Agrega productos para empezar tu pedido.</span><button type="button" class="btn btn-primary" id="emptyCartContinue">Seguir comprando</button></div>';
+        footer.style.display = 'none';
+        var cont = document.getElementById('emptyCartContinue');
+        if (cont) cont.addEventListener('click', closeCart);
+        return;
+      }
+      body.innerHTML = '<div class="cart-items">' + cart.map(function(item){
+        return '<div class="cart-item">'
+          + '<div class="cart-item-img">'+(item.image ? '<img src="'+escapeHtml(item.image)+'" alt="'+escapeHtml(item.name)+'">' : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#94a3b8;">📦</div>')+'</div>'
+          + '<div class="cart-item-info">'
+          +   '<div class="cart-item-name">'+escapeHtml(item.name)+'</div>'
+          +   '<div class="cart-item-price">'+fmtPrice(item.price)+'</div>'
+          +   '<div class="qty-control">'
+          +     '<button type="button" class="qty-btn" data-qty="-1" data-id="'+item.id+'">−</button>'
+          +     '<span class="qty-num">'+item.qty+'</span>'
+          +     '<button type="button" class="qty-btn" data-qty="1" data-id="'+item.id+'">+</button>'
+          +     '<button type="button" class="qty-remove" data-remove="'+item.id+'" aria-label="Quitar">✕</button>'
+          +   '</div>'
+          + '</div>'
+          + '</div>';
+      }).join('') + '</div>';
+      footer.style.display = 'block';
+      document.getElementById('cartTotal').textContent = fmtPrice(total);
+      body.querySelectorAll('[data-qty]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var id = Number(btn.getAttribute('data-id'));
+          var delta = Number(btn.getAttribute('data-qty'));
+          var it = cart.find(function(x){ return Number(x.id)===id; });
+          if (!it) return;
+          it.qty += delta;
+          if (it.qty <= 0) cart = cart.filter(function(x){ return Number(x.id)!==id; });
+          renderCart();
+        });
+      });
+      body.querySelectorAll('[data-remove]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var id = Number(btn.getAttribute('data-remove'));
+          cart = cart.filter(function(x){ return Number(x.id)!==id; });
+          renderCart();
+        });
+      });
+    }
+
+    function openCart() {
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('drawerOverlay').classList.add('open');
+      document.getElementById('cartDrawer').setAttribute('aria-hidden','false');
+      renderCart();
+    }
+    function closeCart() {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('drawerOverlay').classList.remove('open');
+      document.getElementById('cartDrawer').setAttribute('aria-hidden','true');
+    }
+
+    function checkoutWhatsApp() {
+      if (!cart.length) return;
+      var lines = ['Hola, quiero hacer este pedido en ' + state.settings.name + ':', ''];
+      var total = 0;
+      cart.forEach(function(item){
+        var sub = item.qty * item.price;
+        total += sub;
+        lines.push('- ' + item.qty + ' x ' + item.name + ' ('+fmtPrice(item.price)+')');
+      });
+      lines.push('');
+      lines.push('Total: ' + fmtPrice(total));
+      lines.push('');
+      lines.push('Mi nombre es: ');
+      var msg = encodeURIComponent(lines.join('\n'));
+      var num = (state.settings.whatsapp || '').replace(/[^0-9]/g,'');
+      var url = 'https://wa.me/' + num + '?text=' + msg;
+      window.open(url, '_blank');
+    }
+
+    /* ---------- Admin: products ---------- */
+    function openProductModal(id) {
+      if (!isAdmin()) return;
+      var p = id ? findProduct(id) : null;
+      document.getElementById('productModalTitle').textContent = p ? 'Editar producto' : 'Nuevo producto';
+      document.getElementById('pId').value = p ? p.id : '';
+      document.getElementById('pName').value = p ? p.name : '';
+      document.getElementById('pCategory').value = p ? p.category : '';
+      document.getElementById('pStatus').value = p ? (p.status||'') : '✓ Disponible';
+      document.getElementById('pPrice').value = p ? p.price : '';
+      document.getElementById('pOriginal').value = p ? p.originalPrice : '';
+      document.getElementById('pDiscount').value = p ? (p.discount||'') : '';
+      document.getElementById('pTag').value = p ? (p.saleTag||'') : '';
+      document.getElementById('pDesc').value = p ? (p.description||'') : '';
+      document.getElementById('pImageUrl').value = (p && p.image && p.image.indexOf('data:') !== 0) ? p.image : '';
+      document.getElementById('pImageFile').value = '';
+      editingImageData = (p && p.image) ? p.image : '';
+      setImagePreview(editingImageData);
+      // default to upload tab
+      selectImgTab('upload');
+      openModal('productModal');
+    }
+
+    function setImagePreview(src) {
+      var box = document.getElementById('pImagePreview');
+      if (src) {
+        box.innerHTML = '<img src="'+escapeHtml(src)+'" alt="Vista previa">';
+      } else {
+        box.innerHTML = '<span class="img-preview-empty">Sin imagen</span>';
+      }
+    }
+
+    function selectImgTab(which) {
+      var up = document.getElementById('tabUpload');
+      var url = document.getElementById('tabUrl');
+      var upPane = document.getElementById('uploadPane');
+      var urlPane = document.getElementById('urlPane');
+      if (which === 'upload') {
+        up.classList.add('active'); url.classList.remove('active');
+        upPane.style.display = 'block'; urlPane.style.display = 'none';
+      } else {
+        url.classList.add('active'); up.classList.remove('active');
+        urlPane.style.display = 'block'; upPane.style.display = 'none';
+      }
+    }
+
+    function readImageFile(file) {
+      if (!file) return;
+      if (!file.type.match(/^image\//)) { toast('El archivo debe ser una imagen.', 'error'); return; }
+      // Compress/resize via canvas to keep localStorage reasonable
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          var max = 1200;
+          var w = img.width, h = img.height;
+          if (w > max || h > max) {
+            if (w > h) { h = Math.round(h * max / w); w = max; }
+            else { w = Math.round(w * max / h); h = max; }
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0,0,w,h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          editingImageData = dataUrl;
+          setImagePreview(dataUrl);
+          toast('Foto cargada correctamente.', 'success');
+        };
+        img.onerror = function(){ toast('No se pudo leer la imagen.', 'error'); };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProduct() {
+      var name = document.getElementById('pName').value.trim();
+      var price = parseFloat(document.getElementById('pPrice').value);
+      if (!name) { toast('Escribe el nombre del producto.', 'error'); return; }
+      if (isNaN(price) || price < 0) { toast('Ingresa un precio válido.', 'error'); return; }
+      var idVal = document.getElementById('pId').value;
+      var original = parseFloat(document.getElementById('pOriginal').value);
+      if (isNaN(original) || original < 0) original = 0;
+      var discount = document.getElementById('pDiscount').value.trim();
+      if (!discount) discount = computeDiscount(price, original);
+
+      // determine image: if url tab active and has value, use it; else use uploaded data
+      var urlTabActive = document.getElementById('tabUrl').classList.contains('active');
+      var urlVal = document.getElementById('pImageUrl').value.trim();
+      var image = urlTabActive ? urlVal : editingImageData;
+      if (!image && urlVal) image = urlVal;
+
+      var data = {
+        name: name,
+        category: document.getElementById('pCategory').value.trim() || 'Varios',
+        status: document.getElementById('pStatus').value.trim(),
+        price: price,
+        originalPrice: original,
+        discount: discount,
+        saleTag: document.getElementById('pTag').value.trim(),
+        description: document.getElementById('pDesc').value.trim(),
+        image: image,
+        rating: 5,
+        reviews: 0
+      };
+
+      if (idVal) {
+        var p = findProduct(idVal);
+        if (p) {
+          data.id = p.id;
+          data.rating = p.rating || 5;
+          data.reviews = p.reviews || 0;
+          Object.assign(p, data);
+          toast('Producto actualizado.', 'success');
+        }
+      } else {
+        data.id = uid();
+        state.products.unshift(data);
+        toast('Producto agregado.', 'success');
+      }
+      persistAndRender();
+      closeModal('productModal');
+    }
+
+    function deleteProduct(id) {
+      if (!isAdmin()) return;
+      var p = findProduct(id);
+      if (!p) return;
+      if (!confirm('¿Eliminar "' + p.name + '"?')) return;
+      state.products = state.products.filter(function(x){ return Number(x.id) !== Number(id); });
+      persistAndRender();
+      toast('Producto eliminado.', 'success');
+    }
+
+    /* ---------- Admin: settings ---------- */
+    function openSettingsModal() {
+      document.getElementById('sName').value = state.settings.name || '';
+      document.getElementById('sPhone').value = state.settings.phone || '';
+      document.getElementById('sWhatsapp').value = state.settings.whatsapp || '';
+      document.getElementById('sLocation').value = state.settings.location || '';
+      openModal('settingsModal');
+    }
+    function saveSettings() {
+      state.settings.name = document.getElementById('sName').value.trim() || DEFAULT_SETTINGS.name;
+      state.settings.phone = document.getElementById('sPhone').value.trim() || DEFAULT_SETTINGS.phone;
+      state.settings.whatsapp = document.getElementById('sWhatsapp').value.replace(/[^0-9]/g,'') || DEFAULT_SETTINGS.whatsapp;
+      state.settings.location = document.getElementById('sLocation').value.trim() || DEFAULT_SETTINGS.location;
+      persistAndRender();
+      closeModal('settingsModal');
+      toast('Ajustes guardados.', 'success');
+    }
+
+    function applySettings() {
+      var name = state.settings.name || 'NovaStore';
+      document.getElementById('brandName').textContent = name;
+      document.getElementById('footerBrand').textContent = name;
+      document.getElementById('footerBrand2').textContent = name;
+      document.title = name + ' — Tecnología con ofertas reales';
+      document.getElementById('storeLocation').textContent = state.settings.location || '';
+      document.getElementById('storePhone').textContent = state.settings.phone || '';
+      var phoneDigits = (state.settings.phone||'').replace(/[^0-9+]/g,'');
+      document.getElementById('storePhoneLink').href = 'tel:' + phoneDigits;
+      var wa = (state.settings.whatsapp||'').replace(/[^0-9]/g,'');
+      var waLink = 'https://wa.me/' + wa;
+      document.getElementById('storeWhatsAppLink').href = waLink;
+      document.getElementById('footerWhatsApp').href = waLink + '?text=' + encodeURIComponent('Hola, quiero información sobre sus productos.');
+    }
+
+    function renderHero() {
+      var p = state.products[0];
+      if (!p) return;
+      document.getElementById('heroName').textContent = p.name;
+      document.getElementById('heroPrice').textContent = fmtPrice(p.price);
+      document.getElementById('heroOrig').textContent = (p.originalPrice > p.price) ? fmtPrice(p.originalPrice) : '';
+      document.getElementById('heroBadge').textContent = p.discount || 'Oferta';
+      var img = document.getElementById('heroImg');
+      img.src = p.image || '';
+      img.alt = p.name;
+    }
+
+    /* ---------- persistence ---------- */
+    function persistAndRender() {
+      try {
+        saveToStorage();
+      } catch(e) {
+        console.error(e);
+        toast('No se pudo guardar: el almacenamiento está lleno. Prueba con fotos más pequeñas.', 'error');
+        showSaveBanner('⚠️ No se pudo guardar (almacenamiento lleno). Usa fotos más pequeñas o elimina productos.');
+        return;
+      }
+      renderCategoryOptions();
+      renderProducts();
+      renderHero();
+      applySettings();
+    }
+
+    function manualSave() {
+      try {
+        saveToStorage();
+        showSaveBanner('✅ Cambios guardados en este navegador.');
+        toast('Cambios guardados.', 'success');
+      } catch(e) {
+        console.error(e);
+        toast('No se pudo guardar. Reduce el tamaño de las fotos.', 'error');
+        showSaveBanner('⚠️ No se pudo guardar. Las fotos pueden ser muy pesadas. Prueba con imágenes más pequeñas.');
+      }
+    }
+
+    function exportData() {
+      var data = { settings: state.settings, products: state.products, exportedAt: new Date().toISOString() };
+      var blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'catalogo-novastore.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+      toast('Copia exportada.', 'success');
+    }
+
+    function downloadUpdatedHtml() {
+      try {
+        // Build a new HTML with current products/settings baked in as defaults
+        var html = document.documentElement.outerHTML;
+        // Replace DEFAULT_PRODUCTS
+        var productsJson = JSON.stringify(state.products);
+        var settingsJson = JSON.stringify(state.settings);
+        var newProducts = 'var DEFAULT_PRODUCTS = ' + productsJson + ';';
+        var newSettings = 'var DEFAULT_SETTINGS = ' + settingsJson + ';';
+        var replaced = html.replace(/var DEFAULT_PRODUCTS = [\s\S]*?\n    var DEFAULT_SETTINGS = \{[\s\S]*?\};/, newProducts + '\n    ' + newSettings);
+        if (replaced === html) {
+          // fallback: try looser patterns
+          replaced = html.replace(/var DEFAULT_PRODUCTS = .*?;/, newProducts);
+          replaced = replaced.replace(/var DEFAULT_SETTINGS = \{[^}]*\};/, newSettings);
+        }
+        // Make sure the downloaded copy doesn't force admin mode open by default? no, admin is controlled by URL param.
+        // Also remove admin-mode class from the baked markup
+        replaced = replaced.replace('<div class="app admin-mode" id="app">', '<div class="app" id="app">');
+        // remove any saved-banner show state
+        replaced = replaced.replace('class="save-banner show"', 'class="save-banner"');
+
+        var blob = new Blob(['<!DOCTYPE html>\n' + replaced.replace(/^<!DOCTYPE html>\s*/i,'')], {type: 'text/html;charset=utf-8'});
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+        showSaveBanner('📥 Se descargó el HTML actualizado. Sube ese archivo a GitHub para que el enlace muestre los cambios.');
+        toast('HTML descargado.', 'success');
+      } catch(e) {
+        console.error(e);
+        toast('No se pudo generar el HTML.', 'error');
+      }
+    }
+
+    function restoreDefaults() {
+      if (!confirm('Esto restaurará el catálogo original y borrará los cambios guardados en este navegador. ¿Continuar?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(SETTINGS_KEY);
+      state = { products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)), settings: Object.assign({}, DEFAULT_SETTINGS) };
+      renderCategoryOptions();
+      renderProducts();
+      renderHero();
+      applySettings();
+      showSaveBanner('↩️ Catálogo restaurado al original.');
+      toast('Catálogo restaurado.', 'success');
+    }
+
+    /* ---------- modals ---------- */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    document.querySelectorAll('[data-close]').forEach(function(btn){
+      btn.addEventListener('click', function(){ closeModal(btn.getAttribute('data-close')); });
+    });
+    document.querySelectorAll('.modal-overlay').forEach(function(ov){
+      ov.addEventListener('click', function(e){ if (e.target === ov) ov.classList.remove('open'); });
+    });
+
+    /* ---------- theme ---------- */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      var btn = document.getElementById('themeToggle');
+      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+      btn.title = theme === 'dark' ? 'Modo claro' : 'Modo oscuro';
+    }
+    function initTheme() {
+      var t = localStorage.getItem(THEME_KEY) || 'light';
+      applyTheme(t);
+    }
+
+    /* ---------- wiring ---------- */
+    function wire() {
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      if (isAdmin()) document.getElementById('app').classList.add('admin-mode');
+
+      // menu
+      var menuBtn = document.getElementById('menuBtn');
+      var navMobile = document.getElementById('navMobile');
+      menuBtn.addEventListener('click', function(){
+        var open = navMobile.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(function(a){
+        a.addEventListener('click', function(){ navMobile.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); });
+      });
+
+      // theme
+      document.getElementById('themeToggle').addEventListener('click', function(){
+        var current = document.documentElement.getAttribute('data-theme') || 'light';
+        var next = current === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      });
+
+      // search/filter sync
+      var si = document.getElementById('searchInput');
+      var sim = document.getElementById('searchInputMobile');
+      var cf = document.getElementById('categoryFilter');
+      var cfm = document.getElementById('categoryFilterMobile');
+      function syncAndRender(from) {
+        if (from === 'si') sim.value = si.value;
+        if (from === 'sim') si.value = sim.value;
+        if (from === 'cf') cfm.value = cf.value;
+        if (from === 'cfm') cf.value = cfm.value;
+        renderProducts();
+      }
+      si.addEventListener('input', function(){ syncAndRender('si'); });
+      sim.addEventListener('input', function(){ syncAndRender('sim'); });
+      cf.addEventListener('change', function(){ syncAndRender('cf'); });
+      cfm.addEventListener('change', function(){ syncAndRender('cfm'); });
+
+      document.getElementById('btnClearFilters').addEventListener('click', function(){
+        si.value=''; sim.value=''; cf.value='Todos'; cfm.value='Todos'; renderProducts();
+      });
+
+      // cart
+      document.getElementById('cartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCart').addEventListener('click', closeCart);
+      document.getElementById('drawerOverlay').addEventListener('click', closeCart);
+      document.getElementById('btnCheckout').addEventListener('click', checkoutWhatsApp);
+      document.getElementById('btnClearCart').addEventListener('click', function(){ cart = []; renderCart(); });
+
+      // admin
+      var addBtn = document.getElementById('btnAddProduct');
+      var setBtn = document.getElementById('btnEditSettings');
+      var saveBtn = document.getElementById('btnSave');
+      var exportBtn = document.getElementById('btnExport');
+      var downloadHtmlBtn = document.getElementById('btnDownloadHtml');
+      var restoreBtn = document.getElementById('btnRestore');
+      if (addBtn) addBtn.addEventListener('click', function(){ openProductModal(null); });
+      if (setBtn) setBtn.addEventListener('click', openSettingsModal);
+      if (saveBtn) saveBtn.addEventListener('click', manualSave);
+      if (exportBtn) exportBtn.addEventListener('click', exportData);
+      if (downloadHtmlBtn) downloadHtmlBtn.addEventListener('click', downloadUpdatedHtml);
+      if (restoreBtn) restoreBtn.addEventListener('click', restoreDefaults);
+
+      document.getElementById('btnSaveProduct').addEventListener('click', saveProduct);
+      document.getElementById('btnSaveSettings').addEventListener('click', saveSettings);
+
+      document.getElementById('tabUpload').addEventListener('click', function(){ selectImgTab('upload'); });
+      document.getElementById('tabUrl').addEventListener('click', function(){ selectImgTab('url'); });
+      document.getElementById('pImageFile').addEventListener('change', function(e){
+        var f = e.target.files && e.target.files[0];
+        if (f) readImageFile(f);
+      });
+      document.getElementById('pImageUrl').addEventListener('input', function(){
+        var v = this.value.trim();
+        if (v) { editingImageData = v; setImagePreview(v); }
+      });
+    }
+
+    // Init
+    initTheme();
+    applySettings();
+    renderCategoryOptions();
+    renderProducts();
+    renderHero();
+    renderCart();
+    wire();
+  })();
+  </script>
+</body>
+</html>
